@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ditherlab components</title>
+<meta name="description" content="Dithered web components for plain HTML and any framework.">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-padding-top: 64px; }
+  body { font: 16px/1.5 "Avenir Next", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; background: #fff; color: #2a35c9; }
+  a { color: inherit; text-underline-offset: 3px; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid; outline-offset: 3px; }
+  header { --dither-accent: #ff6b3d; padding: 40px clamp(16px, 4vw, 56px) 24px; display: grid; gap: 14px; }
+  header dither-text { font-size: clamp(56px, 15vw, 232px); font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  header p { max-width: 56ch; font-size: 19px; color: #1b2060; }
+  nav { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px 22px; padding: 10px clamp(16px, 4vw, 56px); background: #fff; border-bottom: 1px solid #d4d7f4; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  nav a { text-decoration: none; padding: 6px 0; } nav a:hover { text-decoration: underline; }
+  nav input { margin-left: auto; min-width: 150px; min-height: 36px; padding: 4px 12px; border: 1px solid #aab0ea; border-radius: 6px; background: none; }
+  section { --dither-paper: var(--paper); --dither-accent: var(--accent); background: var(--paper); color: var(--ink); padding: 40px clamp(16px, 4vw, 56px) 72px; }
+  h2 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.1; font-weight: 600; margin-bottom: 36px; letter-spacing: -.01em; }
+  .wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 52px 32px; align-items: end; }
+  figure { grid-column: span var(--w); display: grid; gap: 14px; justify-items: start; min-width: 0; }
+  figure[hidden], section[hidden] { display: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .stack { display: grid; gap: 10px; width: 100%; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+  :is(dither-bars, dither-area, dither-heat, dither-slider, dither-progress, dither-steps, dither-sky, dither-terrain, dither-map, dither-city, dither-life, dither-fire, dither-ink, dither-drop, dither-frame, dither-reveal, dither-scratch, dither-compare, dither-divider, dither-candles, dither-stream, dither-scatter, dither-tree, dither-funnel, dither-waveform, dither-flock, dither-snake, dither-aquarium, dither-fireworks, dither-marquee, dither-pattern, dither-photo) { width: 100%; }
+  figcaption button { all: unset; cursor: pointer; padding: 4px 0; border-bottom: 1px solid color-mix(in oklab, currentColor 35%, transparent); }
+  figcaption button:hover { border-color: currentColor; }
+  figcaption button:focus-visible { outline: 2px solid; outline-offset: 3px; }
+  .panel { background: var(--ink); color: var(--paper); padding: 28px; min-height: 180px; display: grid; align-content: center; font-size: 20px; }
+  .count { font-size: 88px; font-weight: 700; }
+  dither-ring b { font-size: 1.4em; font-variant-numeric: tabular-nums; }
+  #none { padding: 72px clamp(16px, 4vw, 56px); font-size: 20px; }
+
+  dialog { --dither-paper: var(--paper); --dither-accent: var(--accent); width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--paper); color: var(--ink); }
+  dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+  #stage { display: grid; place-items: center; padding: clamp(20px, 5vw, 72px); overflow: auto; min-height: 0; }
+  #side { border-left: 1px solid color-mix(in oklab, var(--ink) 25%, var(--paper)); padding: 24px; overflow-y: auto; display: grid; gap: 20px; align-content: start; }
+  #side h3 { font-size: 26px; line-height: 1.2; }
+  #side label { display: grid; grid-template-columns: 88px minmax(0, 1fr) 44px; gap: 10px; align-items: center; min-height: 34px; }
+  #side label output { text-align: right; font-variant-numeric: tabular-nums; }
+  #side :is(select, input[type=text]) { grid-column: 2 / 4; width: 100%; min-height: 34px; padding: 4px 8px; border-radius: 6px; border: 1px solid color-mix(in oklab, var(--ink) 35%, var(--paper)); background: var(--paper); }
+  #side input[type=range], #side input[type=checkbox] { accent-color: var(--ink); } #side input[type=checkbox] { width: 20px; height: 20px; }
+  #side input[type=color] { width: 44px; height: 32px; padding: 0; border: 1px solid color-mix(in oklab, var(--ink) 35%, var(--paper)); background: none; }
+  #settings { display: grid; gap: 8px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow-y: auto; padding: 14px; border-radius: 6px; font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: color-mix(in oklab, var(--ink) 9%, var(--paper)); }
+  .bar { display: flex; gap: 8px; }
+  .bar button { flex: 1; min-height: 40px; padding: 6px 12px; border-radius: 6px; border: 1px solid color-mix(in oklab, var(--ink) 35%, var(--paper)); background: none; cursor: pointer; }
+  .bar button.main { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  @media (max-width: 900px) { figure { grid-column: span 6; } figure[data-w="6"], figure[data-w="8"], figure[data-w="12"] { grid-column: span 12; } }
+  @media (max-width: 760px) { dialog[open] { grid-template: minmax(0, 46dvh) minmax(0, 1fr) / minmax(0, 1fr); } #side { border: 0; border-top: 1px solid color-mix(in oklab, var(--ink) 25%, var(--paper)); } nav input { margin: 0; order: -1; } }
+  @media (max-width: 480px) { .wall { gap: 40px 20px; } figure[data-w="4"] { grid-column: span 12; } .tiles { grid-template-columns: 1fr 1fr; } }
+</style>
+<body>
+<header>
+  <h1><dither-text text="ditherlab"></dither-text></h1>
+  <p><span id="total"></span> components that draw themselves in ink. Click a name to try its settings and copy the code. They work in plain HTML and any framework.</p>
+  <p><a href="./">Open the playground</a> for photos, video and full-screen worlds.</p>
+</header>
+<nav aria-label="Sections"></nav>
+<main></main>
+<p id="none" hidden>No component matches that. Try “chart”, “weather” or “button”.</p>
+<dialog aria-labelledby="name">
+  <div id="stage"></div>
+  <div id="side">
+    <div class="bar"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="close" type="button">Close</button></div>
+    <div><h3 id="name"></h3><p id="about"></p></div>
+    <div id="settings"></div>
+    <pre id="code" tabindex="0"></pre>
+    <div class="bar"><button id="copy" class="main" type="button">Copy code</button></div>
+  </div>
+</dialog>
+<script type="module">
+import { dissolve } from './src/ui/index.js'
+import { sections } from './catalog.js'
+
+const $ = q => document.querySelector(q)
+const make = (tag, props = {}) => Object.assign(document.createElement(tag), props)
+
+// A test photo drawn here, so the page needs no image files
+const photo = make('canvas', { width: 800, height: 600 }), x = photo.getContext('2d')
+const wall = x.createLinearGradient(0, 0, 800, 430)
+wall.addColorStop(0, '#f6e3b0'); wall.addColorStop(1, '#c99b3f')
+x.fillStyle = wall; x.fillRect(0, 0, 800, 430)
+x.fillStyle = '#8a4513'; x.fillRect(0, 430, 800, 170)
+x.fillStyle = 'rgb(0 0 0 / .4)'; x.beginPath(); x.ellipse(450, 500, 230, 34, 0, 0, 7); x.fill()
+const ball = x.createRadialGradient(330, 200, 20, 400, 290, 240)
+ball.addColorStop(0, '#fff'); ball.addColorStop(.4, '#2a9d8f'); ball.addColorStop(1, '#06302b')
+x.fillStyle = ball; x.beginPath(); x.arc(400, 290, 210, 0, 7); x.fill()
+const picture = photo.toDataURL('image/jpeg', .9)
+const live = html => html.replaceAll('PHOTO', picture)
+
+const pieces = []
+const nav = $('nav'), main = $('main')
+for (const s of sections) {
+  const el = make('section', { id: s.title.toLowerCase() })
+  el.style.cssText = `--paper:${s.paper};--ink:${s.ink};--accent:${s.accent}`
+  el.append(make('h2', { textContent: s.title }), make('div', { className: 'wall' }))
+  nav.append(make('a', { href: '#' + el.id, textContent: s.title }))
+  for (const [w, html, about, settings, stage, wallHtml, name = html.match(/dither-[a-z]+/)[0], code] of s.items) {
+    const f = make('figure', { innerHTML: live(wallHtml ?? html) }), cap = make('figcaption'), open = make('button', { type: 'button', textContent: name })
+    f.dataset.w = w
+    f.style.setProperty('--w', w)
+    const piece = { name, html, about, settings, stage, code, s, f, words: `${name} ${about} ${s.title}`.toLowerCase() }
+    open.onclick = () => { location.hash = name.replace('()', '') }
+    pieces.push(piece)
+    cap.append(open)
+    f.append(cap)
+    el.lastChild.append(f)
+  }
+  main.append(el)
+}
+$('#total').textContent = new Set(pieces.filter(p => p.name.startsWith('dither-')).map(p => p.name)).size
+const find = make('input', { type: 'search', placeholder: 'Find a component' })
+find.ariaLabel = 'Find a component'
+find.oninput = () => {
+  const q = find.value.trim().toLowerCase()
+  for (const p of pieces) p.f.hidden = !p.words.includes(q)
+  for (const s of main.children) s.hidden = !s.querySelector('figure:not([hidden])')
+  $('#none').hidden = pieces.some(p => !p.f.hidden)
+}
+nav.append(find)
+
+// Inspector. The address holds the open component, so a link to one can be shared.
+const box = $('dialog'), stage = $('#stage'), settings = $('#settings')
+let current, piece
+function showCode() {
+  if (current.code) { $('#code').textContent = current.code; return }
+  const el = piece.cloneNode(true)
+  el.removeAttribute('style')
+  el.removeAttribute('tabindex') // added by the component itself
+  for (const a of [...el.attributes]) if (a.value === picture) el.setAttribute(a.name, '/your-photo.jpg')
+  const colors = ['ink', 'paper', 'accent'].filter(k => current[k]), css = { ink: 'color', paper: '--dither-paper', accent: '--dither-accent' }
+  if (colors.length) el.setAttribute('style', colors.map(k => `${css[k]}: ${current[k]}`).join('; '))
+  $('#code').textContent = `<script type="module">import 'ditherlab/ui'<\/script>\n\n` + el.outerHTML.replaceAll('=""', '')
+}
+function row(label, input, onset, start) {
+  const l = make('label', {}), out = make('output')
+  input.oninput = () => { onset(input.type === 'checkbox' ? input.checked : input.value); out.value = input.type === 'range' ? input.value : ''; showCode() }
+  l.append(label[0].toUpperCase() + label.slice(1), input)
+  if (input.type === 'range') { out.value = start; l.append(out) }
+  settings.append(l)
+}
+function show(p) {
+  current = { ...p, ink: null, paper: null, accent: null }
+  box.style.cssText = `--paper:${p.s.paper};--ink:${p.s.ink};--accent:${p.s.accent}`
+  stage.innerHTML = live(p.html)
+  piece = stage.firstElementChild
+  piece.style.cssText += ';' + p.stage
+  $('#name').textContent = p.name
+  $('#about').textContent = p.about
+  settings.replaceChildren()
+  const set = k => v => v === false || v === '' ? piece.removeAttribute(k) : piece.setAttribute(k, v === true ? '' : v)
+  for (const [k, spec] of Object.entries(p.settings)) {
+    const now = piece.getAttribute(k)
+    if (spec === true) row(k, make('input', { type: 'checkbox', checked: now !== null }), set(k))
+    else if (spec === '') row(k, make('input', { type: 'text', value: now ?? '' }), set(k))
+    else if (typeof spec[0] === 'number') {
+      const v = now ?? spec[0]
+      row(k, make('input', { type: 'range', min: spec[0], max: spec[1], step: spec[2], value: v }), set(k), v)
+    } else {
+      const s = make('select')
+      s.append(...spec.map(v => new Option(v, v)))
+      s.value = now ?? spec[0]
+      row(k, s, set(k))
+    }
+  }
+  if (!p.code) {
+    const cell = piece.constructor.cell ?? 3
+    row('cell', make('input', { type: 'range', min: 1, max: 14, step: .5, value: cell }), set('cell'), cell)
+    if (p.name !== 'dither-compare') row('dots', make('input', { type: 'checkbox' }), v => v ? piece.setAttribute('shape', 'dot') : piece.removeAttribute('shape'))
+    for (const k of ['ink', 'paper', 'accent']) row(k, make('input', { type: 'color', value: p.s[k] }), v => { current[k] = v; box.style.setProperty('--' + k, v); piece.wake?.() })
+  }
+  showCode()
+}
+function route() {
+  const name = location.hash.slice(1), p = pieces.find(p => p.name.replace('()', '') === name)
+  if (!p) { if (box.open) box.close(); return }
+  show(p)
+  if (!box.open) box.showModal()
+}
+const step = by => { location.hash = pieces[(pieces.findIndex(p => p.name === current.name) + by + pieces.length) % pieces.length].name.replace('()', '') }
+$('#prev').onclick = () => step(-1)
+$('#next').onclick = () => step(1)
+$('#close').onclick = () => box.close()
+box.onclose = () => {
+  stage.replaceChildren()
+  history.replaceState(null, '', location.pathname + location.search)
+  current.f.querySelector('figcaption button').focus()
+}
+$('#copy').onclick = async e => {
+  const b = e.currentTarget
+  try { await navigator.clipboard.writeText($('#code').textContent); b.textContent = 'Copied' }
+  catch { getSelection().selectAllChildren($('#code')); b.textContent = 'Press Cmd or Ctrl + C' }
+  setTimeout(() => b.textContent = 'Copy code', 1600)
+}
+addEventListener('hashchange', route)
+route()
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.wipe')) return
+  const home = box.open ? box : e.target.closest('section'), dark = home.dataset.dark = home.dataset.dark ? '' : '1'
+  dissolve(() => {
+    home.style.setProperty('--paper', dark ? '#0d2b28' : '#fffbe8')
+    home.style.setProperty('--ink', dark ? '#f7e3b0' : '#7a4a00')
+    for (const el of home.querySelectorAll('*')) el.wake?.()
+  }, { color: '#1c7c74' })
+})
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let n = 1284
+  setInterval(() => main.querySelector('.count').setAttribute('text', (n += 37 + n % 91).toLocaleString('en')), 2600)
+  setInterval(() => { main.querySelector('dither-voice').level = (Math.max(0, Math.sin(performance.now() / 700)) * Math.random()).toFixed(2) }, 120)
+}
+</script>
+</body>
+</html>
