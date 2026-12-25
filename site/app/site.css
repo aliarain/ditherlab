@@ -1,0 +1,20 @@
+/* Shared by the reading pages: home, scenery, docs and not found */
+* { box-sizing: border-box; margin: 0; }
+body { --dither-paper: var(--bg); --dither-accent: var(--hot); background: var(--bg); color: var(--fg); font: 17px/1.5 var(--text); overflow-x: clip; }
+a { color: inherit; text-underline-offset: 4px; } button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid; outline-offset: 3px; }
+.go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; border: 2px solid var(--fg); border-radius: 6px; text-decoration: none; font-weight: 600; background: var(--bg); }
+.go:hover { background: var(--soft); } .go.main { background: var(--fg); color: var(--bg); } .go.main:hover { background: var(--deep); border-color: var(--deep); }
+section { padding: clamp(72px, 9vw, 136px) var(--side) 0; }
+h2 { font: 400 clamp(30px, 4.2vw, 62px)/1.08 var(--display); max-width: 18ch; text-wrap: balance; }
+section > p { margin-top: 20px; max-width: 58ch; color: var(--deep); }
+pre { margin-top: 28px; padding: 18px 20px; border-radius: 6px; background: var(--soft); color: var(--deep); font: 15px/1.6 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+h1 { font: 400 clamp(40px, 7vw, 108px)/1.02 var(--display); text-wrap: balance; }
+code { font: .92em ui-monospace, "SF Mono", Menlo, monospace; }
+.lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; color: var(--deep); max-width: 52ch; margin-top: 30px; text-wrap: pretty; }
+.places { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 20px; margin-top: 44px; }
+.places a { grid-column: span 2; text-decoration: none; display: grid; gap: 2px; align-content: start; } .places a:is(:first-child, .wide) { grid-column: 1 / -1; }
+.places b { margin-top: 8px; font-weight: 650; } .places span { color: var(--deep); } .places a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.places dither-scene { width: 100%; height: clamp(150px, 17vw, 260px); pointer-events: none; } .places a:is(:first-child, .wide) dither-scene { height: clamp(220px, 34vw, 520px); }
+@media (max-width: 860px) { .places a { grid-column: span 3; } }
+.near { margin: clamp(48px, 6vw, 88px) var(--side) 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .near a { display: grid; padding: 20px 0; border-top: 2px solid; text-decoration: none; } .near a:last-child { text-align: right; } .near b { font: 400 clamp(20px, 2.6vw, 36px)/1.2 var(--display); } .near a:hover b { text-decoration: underline; }

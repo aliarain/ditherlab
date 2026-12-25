@@ -1,0 +1,7 @@
+html { scroll-padding-top: 24px; }
+#docs { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); padding: clamp(40px, 5vw, 80px) var(--side) 0; }
+#docs aside ul { position: sticky; top: 32px; list-style: none; padding: 0; display: grid; gap: 4px; } #docs aside a { display: block; padding: 5px 0; text-decoration: none; } #docs aside a:hover { text-decoration: underline; }
+#docs article > p { max-width: 64ch; margin-top: 14px; color: var(--deep); } #docs article > .lead { margin-top: 28px; } #docs h2 { font-size: clamp(24px, 2.6vw, 38px); margin-top: 64px; } #docs pre { margin-top: 14px; max-width: 760px; }
+#docs :not(pre) > code { padding: 1px 5px; border-radius: 4px; background: var(--soft); color: var(--deep); }
+.table { overflow-x: auto; margin-top: 24px; } table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 16px; } th, td { text-align: left; vertical-align: top; padding: 12px 20px 12px 0; border-bottom: 1px solid var(--line); line-height: 1.7; } td:first-child { white-space: nowrap; } td:first-child a { display: block; } td { color: var(--deep); }
+@media (max-width: 860px) { #docs { grid-template-columns: minmax(0, 1fr); } #docs aside ul { position: static; grid-template-columns: 1fr 1fr; } }

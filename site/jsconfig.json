@@ -1,0 +1,1 @@
+{ "compilerOptions": { "paths": { "dheet": ["../src/index.js"], "dheet/ui": ["../src/ui/index.js"], "dheet/ui/*": ["../src/ui/*.js"] } } }

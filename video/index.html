@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>dheet launch video</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@700&display=block">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #parts, #out { background: #05071a; position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #parts > * { position: absolute; left: 0; top: 0; }
+</style>
+<div id="parts"></div>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script>
+  // Time is driven by the renderer, so every frame is exact however long it takes to draw
+  window.realFrame = requestAnimationFrame.bind(window)
+  let now = 0, id = 0, queue = new Map()
+  performance.now = () => now
+  window.requestAnimationFrame = f => (queue.set(++id, f), id)
+  window.cancelAnimationFrame = i => queue.delete(i)
+  window.advance = ms => { now = ms; const run = queue; queue = new Map(); for (const f of run.values()) f(ms) }
+</script>
+<script type="module" src="./film.js"></script>

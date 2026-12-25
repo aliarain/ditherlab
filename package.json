@@ -1,16 +1,18 @@
 {
-  "name": "ditherlab",
+  "name": "dheet",
   "version": "0.1.0",
-  "description": "A dither engine and 66 web components. Turn images, video, webcam and shaders into ink. WebGL2, no dependencies.",
+  "description": "A dither engine and 94 web components. Turn images, video, webcam and shaders into ink. WebGL2, no dependencies.",
   "type": "module",
   "exports": {
     ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
     "./ui": { "types": "./src/ui/index.d.ts", "default": "./src/ui/index.js" },
+    "./ui/*": { "types": "./src/ui/index.d.ts", "default": "./src/ui/*.js" },
+    "./auto": "./src/ui/auto.js",
     "./PROMPT.md": "./PROMPT.md"
   },
   "types": "./src/index.d.ts",
   "files": ["src", "PROMPT.md"],
-  "scripts": { "test": "node --test", "dev": "python3 -m http.server 4173 --bind 127.0.0.1" },
+  "scripts": { "test": "node --test", "dev": "npm --prefix site run dev" },
   "keywords": ["dither", "dithering", "halftone", "bayer", "blue-noise", "floyd-steinberg", "atkinson", "ascii", "webgl", "shader", "web-components", "charts"],
   "repository": { "type": "git", "url": "git+https://github.com/aliarain/ditherlab.git" },
   "author": "Ali Arain",

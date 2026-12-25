@@ -56,6 +56,8 @@ export class DitherWaveform extends DitherElement {}
 export class DitherGlobe extends DitherElement {}
 export class DitherAquarium extends DitherElement {}
 export class DitherCity extends DitherElement {}
+export class DitherShader extends DitherElement { static kinds: string[]; /** The colours and GLSL behind a kind. */ static load(kind: string): Promise<{ colors: string[]; glsl: string }> }
+export class DitherScene extends DitherElement { static places: string[]; /** Play the entrance again. */ replay(): void }
 export class DitherOrbit extends DitherElement {}
 export class DitherCat extends DitherElement {}
 export class DitherSnake extends DitherElement {}
@@ -68,10 +70,41 @@ export class DitherMarquee extends DitherElement {}
 export class DitherStamp extends DitherElement {}
 export class DitherPattern extends DitherElement {}
 export class DitherPhoto extends DitherElement {}
+export class DitherField extends DitherElement { value: string }
+export class DitherSelect extends DitherElement { value: string }
+/** Dates are text like 2027-01-31, or '' for none. */
+export class DitherDate extends DitherElement { value: string }
+export class DitherCalendar extends DitherElement { value: string }
+export class DitherRadio extends DitherElement { value: string }
+export class DitherStepper extends DitherElement { value: number }
+export class DitherSwipe extends DitherElement { value: number }
+export class DitherDialog extends DitherElement { show(): void; close(): void }
+export class DitherMenu extends DitherElement {}
+export class DitherTooltip extends DitherElement {}
+export class DitherToast extends DitherElement {}
+export class DitherBadge extends DitherElement {}
+export class DitherAccordion extends DitherElement {}
+export class DitherPages extends DitherElement { value: number }
+export class DitherQr extends DitherElement {}
+export class DitherCountdown extends DitherElement {}
+export class DitherRocket extends DitherElement {}
+export class DitherTimeline extends DitherElement {}
+export class DitherSpark extends DitherElement {}
+export class DitherSpectrum extends DitherElement { /** Numbers from 0 to 1. Unset, it idles. */ levels: ArrayLike<number> | undefined }
+export class DitherCompass extends DitherElement {}
+export class DitherThermo extends DitherElement {}
+export class DitherSonar extends DitherElement {}
+export class DitherGhost extends DitherElement {}
+export class DitherSnowglobe extends DitherElement { shake(): void }
+export class DitherMaze extends DitherElement {}
 export class DitherCompare extends HTMLElement {}
 
 /** Fraction of the lunar cycle for a time in milliseconds. 0 = new, .5 = full. */
 export function moonPhase(time: number): number
+/** Show a message at the bottom of the screen. */
+export function toast(message: string, options?: { seconds?: number }): DitherToast
+/** A QR code as rows of 0 and 1. Up to 213 bytes of UTF-8. */
+export function qr(text: string): number[][]
 /** Fill the screen with ink, run `update`, then clear it. */
 export function dissolve(update: () => unknown, options?: { color?: string; cell?: number; duration?: number }): Promise<void>
 
@@ -130,6 +163,8 @@ declare global {
     'dither-globe': DitherGlobe
     'dither-aquarium': DitherAquarium
     'dither-city': DitherCity
+    'dither-scene': DitherScene
+    'dither-shader': DitherShader
     'dither-orbit': DitherOrbit
     'dither-cat': DitherCat
     'dither-snake': DitherSnake
@@ -142,6 +177,32 @@ declare global {
     'dither-stamp': DitherStamp
     'dither-pattern': DitherPattern
     'dither-photo': DitherPhoto
+    'dither-field': DitherField
+    'dither-select': DitherSelect
+    'dither-date': DitherDate
+    'dither-calendar': DitherCalendar
+    'dither-radio': DitherRadio
+    'dither-stepper': DitherStepper
+    'dither-swipe': DitherSwipe
+    'dither-dialog': DitherDialog
+    'dither-menu': DitherMenu
+    'dither-tooltip': DitherTooltip
+    'dither-toast': DitherToast
+    'dither-badge': DitherBadge
+    'dither-accordion': DitherAccordion
+    'dither-pages': DitherPages
+    'dither-qr': DitherQr
+    'dither-countdown': DitherCountdown
+    'dither-rocket': DitherRocket
+    'dither-timeline': DitherTimeline
+    'dither-spark': DitherSpark
+    'dither-spectrum': DitherSpectrum
+    'dither-compass': DitherCompass
+    'dither-thermo': DitherThermo
+    'dither-sonar': DitherSonar
+    'dither-ghost': DitherGhost
+    'dither-snowglobe': DitherSnowglobe
+    'dither-maze': DitherMaze
     'dither-compare': DitherCompare
   }
 }

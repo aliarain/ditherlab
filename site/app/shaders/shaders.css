@@ -1,0 +1,5 @@
+.sift { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 44px; } .sift > div { display: flex; flex-wrap: wrap; gap: 8px; } .sift dither-tabs { width: 300px; }
+.sift button { min-height: 44px; padding: 6px 16px; border: 2px solid var(--line); border-radius: 6px; background: none; font: inherit; font-weight: 600; cursor: pointer; } .sift button:hover { border-color: var(--fg); } .sift button[aria-pressed=true] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.shaders { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 36px 20px; margin-top: 32px; }
+.shaders a { text-decoration: none; display: grid; gap: 2px; align-content: start; } .shaders dither-shader { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.shaders b { margin-top: 10px; font-weight: 650; } .shaders span { color: var(--deep); max-width: 44ch; } .shaders a:hover b { text-decoration: underline; text-underline-offset: 4px; }

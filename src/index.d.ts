@@ -5,7 +5,7 @@ export type Preset = 'bloom' | 'membrane' | 'liquidity' | 'atlas' | 'etching' | 
 export type Source = Scene | 'camera' | (string & {}) | { glsl: string } | HTMLImageElement | HTMLVideoElement | HTMLCanvasElement
 
 export interface Options {
-  /** Scene name, `{ glsl }`, URL, or an image, video or canvas element. */
+  /** Scene name, `{ glsl }`, URL, or an image, video or canvas element. GLSL defines `float scene(vec2 p, float t)` for ink, or `vec3 scene(vec2 p, float t)` for colour. */
   source: Source
   algorithm: Algorithm
   shape: Shape
@@ -17,7 +17,7 @@ export interface Options {
   grow: boolean
   /** Paper first, then inks from lightest to darkest. 2 to 8 CSS colours. */
   colors: string[]
-  /** Colour marks from the source instead of `colors`. Ignored by scenes. */
+  /** Colour marks from the source instead of `colors`. Works for images, video and `{ glsl }` with a `vec3 scene`. */
   original: boolean
   /** 0 = hard bands, 1 = full dither. */
   intensity: number

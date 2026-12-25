@@ -1,0 +1,25 @@
+import { Dela_Gothic_One, Hanken_Grotesk } from 'next/font/google'
+import Topbar from '../parts/topbar.jsx'
+import './globals.css'
+
+const dela = Dela_Gothic_One({ weight: '400', subsets: ['latin'], variable: '--font-dela' })
+const hanken = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-hanken' })
+
+export const metadata = {
+  metadataBase: new URL('https://dheet.aliarain.com'), twitter: { card: 'summary_large_image' },
+  title: { default: 'dheet, a library that draws in dots', template: '%s | dheet' },
+  description: '94 web components, 20 living landscapes, 24 shaders and an image engine, all drawn in dots. Open source, no dependencies.',
+  authors: [{ name: 'Ali Arain', url: 'https://aliarain.com' }], creator: 'Ali Arain',
+}
+
+// Dark unless the visitor chose light. Runs before the first paint, so the page never flashes
+const early = `try { var t = localStorage.getItem('dheet-theme') } catch {} document.documentElement.dataset.theme = t || 'dark'`
+
+export default function Layout({ children }) {
+  return (
+    <html lang="en" data-theme="dark" className={`${dela.variable} ${hanken.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: early }} /></head>
+      <body><Topbar />{children}</body>
+    </html>
+  )
+}

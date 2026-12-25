@@ -1,0 +1,49 @@
+* { box-sizing: border-box; margin: 0; }
+body { height: 100dvh; overflow: hidden; font: 15px/1.45 var(--text); background: var(--bg); color: var(--fg); --dither-paper: var(--bg); --dither-accent: var(--hot);
+  display: grid; grid-template: auto auto minmax(0, 1fr) / 264px minmax(0, 1fr) 300px; }
+button, input { font: inherit; color: inherit; } a { color: inherit; }
+:focus-visible { outline: 2px solid; outline-offset: 2px; }
+.bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.bar h1 { font: 400 20px/1.2 var(--display); margin-right: 12px; }
+.bar .gap { flex: 1; }
+.plain { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; }
+.plain:hover { background: var(--soft); } .plain:disabled { opacity: .4; cursor: default; background: none; } .plain[aria-pressed=true], .plain.main { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+#shelf { border-right: 1px solid var(--line); overflow-y: auto; padding: 14px; display: grid; gap: 12px; align-content: start; }
+#shelf > input { width: 100%; min-height: 38px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: none; }
+#shelf h2 { font-size: 15px; font-weight: 600; margin-top: 8px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tile { all: unset; box-sizing: border-box; display: grid; grid-template-rows: 72px auto; justify-items: center; gap: 4px; padding: 8px 4px 6px; border-radius: 6px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; min-width: 0; }
+.tile:hover { background: var(--soft); } .tile:focus-visible { outline: 2px solid; }
+.tile i { width: 104px; height: 72px; display: grid; place-items: center; position: relative; overflow: hidden; pointer-events: none; }
+[data-theme=dark] .tile img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+.tile span { font-size: 13px; } .tile img { width: 100%; height: 100%; object-fit: cover; }
+[hidden] { display: none !important; }
+
+#desk { position: relative; overflow: hidden; background: var(--soft); }
+#board { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--paper); color: var(--ink); --dither-paper: var(--paper); --dither-accent: var(--accent); overflow: hidden; font-size: 20px; }
+.piece { position: absolute; touch-action: none; cursor: grab; outline: none; }
+.trying .piece { cursor: auto; touch-action: auto; }
+.piece > * { display: block; } .piece > [inert] { pointer-events: none; }
+/* The frame round the chosen piece sits outside the board, so it keeps its size at any zoom */
+#frame { position: absolute; border: 2px solid var(--hot); pointer-events: none; }
+#frame button { all: unset; position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; pointer-events: auto; cursor: nwse-resize; touch-action: none; }
+#frame button::after { content: ""; position: absolute; inset: 7px; background: var(--hot); }
+.guide { position: absolute; background: var(--hot); pointer-events: none; }
+#ghost { position: fixed; z-index: 9; pointer-events: none; opacity: .85; width: 104px; }
+#desk.drop::after { content: "Drop your image"; position: absolute; inset: 16px; display: grid; place-items: center; font-size: 28px; background: color-mix(in srgb, var(--bg) 92%, transparent); border: 2px dashed; border-radius: 8px; }
+#empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 20px; pointer-events: none; padding: 24px; }
+
+#side { border-left: 1px solid var(--line); overflow-y: auto; padding: 16px; display: grid; gap: 16px; align-content: start; }
+#side h2 { font-size: 20px; } .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.themes { display: flex; flex-wrap: wrap; gap: 6px; }
+.themes button { width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+#said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 900px) {
+  body { height: auto; overflow: auto; grid-template: auto auto 56dvh auto auto / minmax(0, 1fr); }
+  #desk { grid-row: 3; } #shelf { grid-row: 4; border: 0; border-block: 1px solid var(--line); padding: 12px; }
+  #side { border: 0; }
+  #list { display: flex; gap: 8px; overflow-x: auto; } #list h2 { display: none; } .tiles { display: flex; } .tile { flex: none; width: 112px; touch-action: pan-x; }
+}
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; } .file:focus-within { outline: 2px solid; outline-offset: 2px; }

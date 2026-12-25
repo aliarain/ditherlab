@@ -33,13 +33,20 @@ export const rows = text => (text ?? '').split(';').map(r => r.split(',').map(v 
 export const seedOf = text => [...text].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261) % 1e5
 
 let pixel
-function lightness(css) {
+const colors = new Map()
+/** A CSS colour as four bytes. */
+export function bytes(css) {
+  if (colors.has(css)) return colors.get(css)
   pixel ??= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })
+  pixel.clearRect(0, 0, 1, 1)
   pixel.fillStyle = css
   pixel.fillRect(0, 0, 1, 1)
-  const [r, g, b] = pixel.getImageData(0, 0, 1, 1).data
-  return (r * .299 + g * .587 + b * .114) / 255
+  if (colors.size > 99) colors.clear() // a colour transition can pass through hundreds
+  const data = pixel.getImageData(0, 0, 1, 1).data
+  colors.set(css, data)
+  return data
 }
+const word = data => new Uint32Array(data.buffer)[0]
 
 export const Base = globalThis.HTMLElement ?? class {} // lets a server import this file
 export const define = (name, element) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, element) }
@@ -53,6 +60,7 @@ export class DitherElement extends Base {
   static observedAttributes = []
   static live = false     // true: animate all the time
   static lit = false      // true: ink is shadow, so swap it for light when the ink is lighter than the paper
+  static fit = false      // true: stretch the grid by a hair to end exactly at the edges, for things with a border
   static focusable = false // true: the element itself takes focus, not a control inside it
   static css = ''
   static html = '<canvas></canvas>'
@@ -72,7 +80,9 @@ export class DitherElement extends Base {
   #acc = 0
   #visible = false
   #stop
-  #seen
+  #until = 0
+  #tiny
+  #cells
 
   constructor() {
     super()
@@ -107,7 +117,7 @@ export class DitherElement extends Base {
   connectedCallback() {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: 'open', delegatesFocus: !this.constructor.focusable }).innerHTML = `<style>
-        :host { display: block; position: relative; box-sizing: border-box; }
+        :host { display: block; position: relative; max-width: 100%; box-sizing: border-box; }
         :host([hidden]) { display: none; }
         canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
         input, button, label { margin: 0; }
@@ -139,8 +149,8 @@ export class DitherElement extends Base {
       this.#visible = list.at(-1).isIntersecting
       this.wake()
     })
-    sizes.observe(this)
-    views.observe(this)
+    sizes.observe(this.canvas)
+    views.observe(this.canvas)
     this.#stop.signal.addEventListener('abort', () => { sizes.disconnect(); views.disconnect() })
     this.#announce()
   }
@@ -164,46 +174,71 @@ export class DitherElement extends Base {
 
   /** Repaint on the next frame. Call it after changing CSS colours from script. */
   wake() {
+    this.#until = performance.now() + 400 // full frame rate while something is changing
     if (this.#raf || !this.#visible || !this.isConnected) return
     this.#last = performance.now()
     this.#raf = requestAnimationFrame(now => this.#frame(now))
   }
   #frame(now) {
+    if (!this.#visible) { this.#raf = 0; return }
+    // Ink grids look the same at 30 frames a second, for half the work
+    if (now > this.#until && now - this.#last < 30) { this.#raf = requestAnimationFrame(n => this.#frame(n)); return }
     this.dt = clamp((now - this.#last) / 1000, 0, .1)
     this.#last = now
     this.#raf = 0
     this.busy = false
     if (!this.still) this.t += this.dt
-    this.#paint()
+    this.paint()
     if (this.busy || (this.constructor.live && !this.still)) this.#raf = requestAnimationFrame(n => this.#frame(n))
   }
-  #paint() {
+  /** The ink as [r, g, b, a] bytes. Also notes whether it is pale, which means the page is dark. */
+  readInk(ink = this.inkColor(getComputedStyle(this))) {
+    const out = bytes(ink)
+    this.pale = (out[0] * .299 + out[1] * .587 + out[2] * .114) / 255 > .6
+    return out
+  }
+  /** Draws one frame. Most components only need scene(). */
+  paint() {
     const { canvas, g } = this, dpr = Math.min(devicePixelRatio || 1, 2)
     const W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr)
     if (!W || !H) return
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }
     const size = this.size = Math.max(1, Math.round(this.num('cell', this.constructor.cell ?? 3) * dpr))
-    this.cols = Math.ceil(W / size)
-    this.rows = Math.ceil(H / size)
+    const count = this.constructor.fit ? Math.round : Math.ceil
+    this.cols = Math.max(1, count(W / size))
+    this.rows = Math.max(1, count(H / size))
     const style = getComputedStyle(this), ink = this.inkColor(style)
-    const accent = style.getPropertyValue('--dither-accent').trim() || ink
-    if (ink !== this.#seen) { this.#seen = ink; this.pale = lightness(ink) > .6 }
+    const accent = style.getPropertyValue('--dither-accent').trim() || ink, inkBytes = this.readInk(ink)
     const draw = this.scene(this.cols, this.rows), swap = this.constructor.lit && this.pale
     const tone = swap ? (x, y) => { const v = draw(x, y); return v > 0 ? Math.max(0, 1.02 - v) : v } : draw
-    const dots = this.getAttribute('shape') === 'dot'
-    const inked = new Path2D(), hot = new Path2D()
-    for (let y = 0; y < this.rows; y++) for (let x = 0; x < this.cols; x++) {
-      const v = tone(x, y)
-      if (Math.abs(v) <= BAYER[(y & 3) * 4 + (x & 3)]) continue
-      const path = v < 0 ? hot : inked
-      if (dots) { path.moveTo((x + .92) * size, (y + .5) * size); path.arc((x + .5) * size, (y + .5) * size, size * .42, 0, 7) }
-      else path.rect(x * size, y * size, size, size)
-    }
+    const { cols, rows } = this
     g.clearRect(0, 0, W, H)
-    g.fillStyle = ink
-    g.fill(inked)
-    g.fillStyle = accent
-    g.fill(hot)
+    if (this.getAttribute('shape') === 'dot') {
+      const inked = new Path2D(), hot = new Path2D()
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const v = tone(x, y)
+        if (Math.abs(v) <= BAYER[(y & 3) * 4 + (x & 3)]) continue
+        const path = v < 0 ? hot : inked
+        path.moveTo((x + .92) * size, (y + .5) * size)
+        path.arc((x + .5) * size, (y + .5) * size, size * .42, 0, 7)
+      }
+      g.fillStyle = ink
+      g.fill(inked)
+      g.fillStyle = accent
+      g.fill(hot)
+      return
+    }
+    // One pixel a cell, scaled up without smoothing. Much cheaper than drawing thousands of squares.
+    const tiny = this.#tiny ??= document.createElement('canvas').getContext('2d')
+    if (tiny.canvas.width !== cols || tiny.canvas.height !== rows) { tiny.canvas.width = cols; tiny.canvas.height = rows; this.#cells = null }
+    const image = this.#cells ??= tiny.createImageData(cols, rows), out = new Uint32Array(image.data.buffer), dark = word(inkBytes), hot = word(bytes(accent))
+    for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i++) {
+      const v = tone(x, y)
+      out[i] = Math.abs(v) > BAYER[(y & 3) * 4 + (x & 3)] ? v < 0 ? hot : dark : 0
+    }
+    tiny.putImageData(image, 0, 0)
+    g.imageSmoothingEnabled = false
+    g.drawImage(tiny.canvas, 0, 0, this.constructor.fit ? W : cols * size, this.constructor.fit ? H : rows * size)
   }
 }
 
@@ -219,7 +254,15 @@ export class DitherControl extends DitherElement {
     // `change` does not leave a shadow root by itself
     this.input.addEventListener('change', () => this.dispatchEvent(new Event('change', { bubbles: true })))
   }
-  changed() { this.reset() }
+  changed(name) {
+    const { value, checked } = this.input
+    this.reset()
+    if (name === 'value' || name === 'checked' || this.input.type === 'file') return
+    // Any other attribute keeps what the person has entered
+    this.input.value = value
+    this.input.checked = checked
+    this.store()
+  }
   formResetCallback() { this.reset(); this.wake() }
   formDisabledCallback(off) { if (this.input) this.input.disabled = off }
   reset() {

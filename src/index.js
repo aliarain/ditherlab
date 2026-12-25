@@ -1,5 +1,6 @@
 import { LAND, LAND_W, LAND_H } from './land.js'
 import { scenes } from './scenes.js'
+import { HASH, NOISE } from './glsl.js'
 export { scenes }
 
 export const ALGORITHMS = ['bayer2', 'bayer4', 'bayer8', 'blue', 'noise', 'lines', 'floyd', 'atkinson', 'none']
@@ -103,12 +104,9 @@ precision highp float;
 precision highp int;
 uniform vec2 u_res, u_origin;
 uniform float u_cell, u_time;
-float hash(vec2 p) {
-  vec3 q = fract(vec3(p.xyx) * .1031);
-  q += dot(q, q.yzx + 33.33);
-  return fract((q.x + q.y) * q.z);
-}
-`
+${HASH}`
+
+const coloured = glsl => /\bvec3\s+scene\s*\(/.test(glsl ?? '')
 
 // Pass 1: one texel per cell. rgb = source colour, a = ink 0..1.
 const tonePass = scene => `${HEAD}
@@ -119,17 +117,7 @@ uniform vec3 u_weights, u_waves[4]; // x, y, age in seconds; age < 0 is unused
 uniform float u_ripple, u_lod;
 uniform bool u_invert, u_contain;
 out vec4 o;
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  f = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
-}
-float fbm(vec2 p) {
-  float v = 0., a = .5;
-  for (int i = 0; i < 5; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= .5; }
-  return v;
-}
-float land(vec2 ll) { return step(.5, texture(u_land, vec2(ll.x / 6.28318 + .5, ll.y / 3.14159 + .5)).r); }
+${NOISE}float land(vec2 ll) { return step(.5, texture(u_land, vec2(ll.x / 6.28318 + .5, ll.y / 3.14159 + .5)).r); }
 ${scene ?? ''}
 void main() {
   vec2 px = gl_FragCoord.xy * u_cell + u_origin - u_res * .5;
@@ -144,8 +132,8 @@ void main() {
   }
   px /= u_zoom;
 ${scene ? `
-  vec4 c = vec4(vec3(1. - clamp(scene(px / side, u_time), 0., 1.)), 1);
-  float lum = c.r;` : `
+  vec4 c = vec4(${coloured(scene) ? 'clamp(scene(px / side, u_time), 0., 1.)' : 'vec3(1. - clamp(scene(px / side, u_time), 0., 1.))'}, 1);
+  float lum = ${coloured(scene) ? 'dot(c.rgb, u_weights / max(dot(u_weights, vec3(1)), 1e-4))' : 'c.r'};` : `
   vec2 ratio = u_res / u_srcSize;
   float s = u_contain ? min(ratio.x, ratio.y) : max(ratio.x, ratio.y);
   vec2 uv = .5 + px / (s * u_srcSize);
@@ -257,7 +245,7 @@ function program(gl, frag) {
     gl.shaderSource(s, src)
     gl.compileShader(s)
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) {
-      throw new Error('ditherlab: shader failed to compile\n' + gl.getShaderInfoLog(s))
+      throw new Error('dheet: shader failed to compile\n' + gl.getShaderInfoLog(s))
     }
     gl.attachShader(p, s)
     gl.deleteShader(s)
@@ -270,7 +258,7 @@ function program(gl, frag) {
 let probe
 function rgba(css) { // any CSS colour, as premultiplied 0..1
   probe ??= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })
-  if (!CSS.supports('color', css)) throw new Error(`ditherlab: "${css}" is not a CSS colour`)
+  if (!CSS.supports('color', css)) throw new Error(`dheet: "${css}" is not a CSS colour`)
   probe.clearRect(0, 0, 1, 1)
   probe.fillStyle = css
   probe.fillRect(0, 0, 1, 1)
@@ -280,11 +268,11 @@ function rgba(css) { // any CSS colour, as premultiplied 0..1
 }
 
 function check(o) {
-  if (!ALGORITHMS.includes(o.algorithm)) throw new Error(`ditherlab: unknown algorithm "${o.algorithm}". Use ${ALGORITHMS.join(', ')}`)
-  if (!SHAPES.includes(o.shape)) throw new Error(`ditherlab: unknown shape "${o.shape}". Use ${SHAPES.join(', ')}`)
-  if (!(o.colors.length >= 2 && o.colors.length <= MAX_COLORS)) throw new Error(`ditherlab: colors needs 2 to ${MAX_COLORS} entries`)
-  if (!(o.cell > 0)) throw new Error('ditherlab: cell must be above 0')
-  if (!o.glyphs.length) throw new Error('ditherlab: glyphs is empty')
+  if (!ALGORITHMS.includes(o.algorithm)) throw new Error(`dheet: unknown algorithm "${o.algorithm}". Use ${ALGORITHMS.join(', ')}`)
+  if (!SHAPES.includes(o.shape)) throw new Error(`dheet: unknown shape "${o.shape}". Use ${SHAPES.join(', ')}`)
+  if (!(o.colors.length >= 2 && o.colors.length <= MAX_COLORS)) throw new Error(`dheet: colors needs 2 to ${MAX_COLORS} entries`)
+  if (!(o.cell > 0)) throw new Error('dheet: cell must be above 0')
+  if (!o.glyphs.length) throw new Error('dheet: glyphs is empty')
 }
 
 const clampTo = (v, max) => Math.max(0, Math.min(max - 1, Math.floor(v)))
@@ -293,7 +281,7 @@ const isVideoUrl = url => /\.(mp4|webm|mov|m4v)([?#]|$)/i.test(url)
 /** Draw a dithered source into a canvas. Size the canvas with CSS. */
 export function dither(canvas, options = {}) {
   const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false })
-  if (!gl) throw new Error('ditherlab: WebGL2 is not available')
+  if (!gl) throw new Error('dheet: WebGL2 is not available')
   let o = { ...defaults, ...options }
   check(o)
 
@@ -388,12 +376,12 @@ export function dither(canvas, options = {}) {
       if (own) next.play().catch(() => {}) // autoplay refusal still leaves a first frame
       if (next.readyState < 2) await new Promise((ok, no) => {
         next.addEventListener('loadeddata', ok, { once: true })
-        next.addEventListener('error', () => no(new Error(`ditherlab: could not load video ${next.currentSrc || s}`)), { once: true })
+        next.addEventListener('error', () => no(new Error(`dheet: could not load video ${next.currentSrc || s}`)), { once: true })
       })
     } else if (next instanceof HTMLImageElement) {
-      await next.decode().catch(() => { throw new Error(`ditherlab: could not load image ${next.src}`) })
+      await next.decode().catch(() => { throw new Error(`dheet: could not load image ${next.src}`) })
     } else if (!(next instanceof HTMLCanvasElement)) {
-      throw new Error('ditherlab: source must be a scene name, { glsl }, URL, image, video or canvas')
+      throw new Error('dheet: source must be a scene name, { glsl }, URL, image, video or canvas')
     }
     if (mine !== token || dead) { if (own) discard(next); return }
     beginMorph()
@@ -404,7 +392,7 @@ export function dither(canvas, options = {}) {
     try { upload() } catch (e) {
       release()
       tone = media = null
-      throw new Error('ditherlab: the browser blocked reading this source. It needs CORS headers and crossorigin="anonymous"', { cause: e })
+      throw new Error('dheet: the browser blocked reading this source. It needs CORS headers and crossorigin="anonymous"', { cause: e })
     }
     syncVideo()
     wake()
@@ -565,7 +553,7 @@ export function dither(canvas, options = {}) {
     gl.uniform1i(m('u_glyphCount'), glyphCount)
     for (const k of ['fill', 'intensity', 'sparkle']) gl.uniform1f(m('u_' + k), o[k])
     gl.uniform1i(m('u_grow'), +o.grow)
-    gl.uniform1i(m('u_original'), +(o.original && !!media))
+    gl.uniform1i(m('u_original'), +(o.original && (!!media || coloured(o.source?.glsl))))
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 
@@ -642,11 +630,11 @@ export function dither(canvas, options = {}) {
     /** Current frame as a PNG blob. */
     snapshot() {
       draw()
-      return new Promise((ok, no) => canvas.toBlob(b => b ? ok(b) : no(new Error('ditherlab: snapshot failed'))))
+      return new Promise((ok, no) => canvas.toBlob(b => b ? ok(b) : no(new Error('dheet: snapshot failed'))))
     },
     /** Current frame as an SVG string, one path per colour. Not for `glyph` or `number`. */
     svg() {
-      if (SHAPES.indexOf(o.shape) > 3) throw new Error('ditherlab: svg() draws square, dot, diamond and plus only')
+      if (SHAPES.indexOf(o.shape) > 3) throw new Error('dheet: svg() draws square, dot, diamond and plus only')
       draw()
       const dpr = Math.min(devicePixelRatio || 1, 2), cell = Math.max(1, Math.round(o.cell * dpr)), W = canvas.width, H = canvas.height
       const [cols, rows] = grid.split('x').map(Number), px = new Uint8Array(W * H * 4), ink = new Uint8Array(cols * rows * 4)
