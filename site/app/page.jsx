@@ -5,9 +5,19 @@ import Tiles from '../parts/tiles.jsx'
 import './site.css'
 import './shaders/shaders.css'
 import './home.css'
+import { ALI, REPO, SITE } from '../lib/places.js'
+
+// Tells search engines and AI tools what this is, who made it and where the code lives
+const ABOUT = {
+  '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'dheet', url: SITE, codeRepository: REPO, image: SITE + '/share/home.jpg',
+  description: 'A dither engine and 94 web components that draw interfaces in dots. 20 animated landscapes and 24 shaders. No dependencies.',
+  programmingLanguage: 'JavaScript', runtimePlatform: 'Web browser', license: 'https://opensource.org/license/mit', isAccessibleForFree: true,
+  author: { '@type': 'Person', name: 'Ali Arain', url: ALI },
+}
 
 export default function Page() {
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ABOUT) }} />
     <main>
       <Hero />
       <section>

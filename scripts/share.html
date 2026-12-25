@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A picture to share</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@600&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0b0e2a; color: #c9ceff; --dither-accent: #ff8f62; --dither-paper: #0b0e2a; font: 600 34px/1.25 "Hanken Grotesk"; }
+  #art, #art > .full { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  #words { position: absolute; left: 48px; top: 40px; max-width: 760px; color: #eceeff; } #words h1 { font: 400 76px/1.04 "Dela Gothic One"; letter-spacing: -.01em; margin-bottom: 10px; }
+  #art > dither-scene.full { top: 124px; height: 506px; }
+  .box #words { left: 0; top: 0; padding: 36px 44px 32px 48px; background: #0b0e2a; border-radius: 0 0 12px; }
+  #brand { position: absolute; right: 48px; top: 40px; font: 400 40px/1 "Dela Gothic One"; color: #eceeff; } .box #brand { right: 0; top: 0; padding: 28px 40px 26px 32px; background: #0b0e2a; border-radius: 0 0 0 12px; }
+  .strips { display: flex; } .strips div { flex: 1; position: relative; overflow: hidden; box-shadow: inset 4px 0 #0b0e2a; }
+  .strips div > * { position: absolute; top: 0; left: 50%; width: 1000px; height: 630px; max-width: none; translate: -50%; }
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px; padding: 236px 48px 40px; align-items: center; } .grid > * { width: 100%; height: 164px; max-width: none; } .grid .held { outline: 3px solid #ff8f62; outline-offset: 10px; }
+  pre { position: absolute; left: 48px; top: 270px; font: 600 34px/1.6 ui-monospace, Menlo, monospace; color: #c9ceff; }
+</style>
+<body><div id="art"></div><div id="words"><h1></h1><p></p></div><b id="brand">dheet</b></body>
+<script type="module">
+import '../src/ui/auto.js'
+import { PLACES } from '../site/lib/places.js'
+import { SHADERS } from '../site/lib/shaders.js'
+
+const strips = tags => `<div id="art" class="strips">${tags.map(t => `<div>${t}</div>`).join('')}</div>`
+const scene = (k, cell = 4) => `<dither-scene class="full" kind="${k}" night="on" cell="${cell}"></dither-scene>`, shader = k => `<dither-shader class="full" kind="${k}" cell="4"></dither-shader>`
+const grid = tags => `<div id="art" class="grid">${tags.map(t => `<dither-${t}></dither-${t.split(' ')[0]}>`).join('')}</div>`
+// [title, line under it, picture, put the words on a plain block]
+const CARDS = {
+  scenery: ['20 places', 'By day and by night', strips(['kyoto', 'quaid', 'paris', 'egypt', 'newyork'].map(k => scene(k))), true],
+  shaders: ['24 shaders', 'Glass, smoke, light, paper and blocks', strips(['truckart', 'marbles', 'aurora', 'eclipse', 'cubes'].map(shader)), true],
+  components: ['94 components', 'Plain HTML tags for any framework', grid(['globe', 'clock', 'cat', 'donut values="5,3,2,1"', 'vinyl', 'moon', 'gauge value="68"', 'radar values="4,3,5,2,4,5"', 'ghost', 'compass heading="40"', 'eye', 'lava'])],
+  studio: ['The studio', 'Drag pieces onto a board, then save it', grid(['snowglobe', 'rocket value="60"', 'plant', 'solid class="held"', 'orbit', 'dice', 'area style="grid-column:span 4" values="12,18,14,26,31,28,40,38,52,61,58,74,70,92"', 'globe', 'cat'])],
+  photos: ['Dither a photo', 'Drop in a file and turn it into dots', strips([['atkinson', 'square', 4, '#0b0e2a,#c9ceff'], ['blue', 'dot', 6, '#ffe9dc,#a3222b'], ['bayer4', 'square', 5, '#ffb347,#101430'], ['bayer2', 'dot', 8, '#0e3b34,#8fd3b6']].map(([a, m, c, inks]) => `<i style="width:100%;background:${inks.split(',')[0]}"></i><dither-lab style="top:120px;width:510px;height:510px" source="jellyfish" algorithm="${a}" shape="${m}" cell="${c}" colors="${inks}"></dither-lab>`)), true],
+  docs: ['Docs', 'Install it, colour it, use it in React', `<div id="art"><pre>import 'dheet/ui/moon'\n\n&lt;dither-moon&gt;\n&lt;/dither-moon&gt;</pre><dither-moon style="position:absolute;right:60px;top:150px;width:420px;height:420px"></dither-moon></div>`],
+  ...Object.fromEntries(Object.entries(PLACES).map(([k, [name, where]]) => ['scenery-' + k, [name, where, scene(k)]])),
+  ...Object.fromEntries(Object.entries(SHADERS).map(([k, [name, family]]) => ['shaders-' + k, [name, `${family} shader`, shader(k), true]])),
+}
+window.names = Object.keys(CARDS)
+window.show = async name => {
+  const [title, line, art, box] = CARDS[name]
+  document.body.className = box ? 'box' : ''
+  document.querySelector('#art').outerHTML = art.startsWith('<div id="art"') ? art : `<div id="art">${art}</div>`
+  document.querySelector('h1').textContent = title; document.querySelector('#words p').textContent = line
+  await document.fonts.ready
+}
+</script>

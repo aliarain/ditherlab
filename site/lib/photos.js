@@ -190,7 +190,7 @@ $('#code').onclick = e => copy(e.currentTarget, code)
 $('#prompt').onclick = e => copy(e.currentTarget, async () => {
   const r = await fetch('/PROMPT.md')
   if (!r.ok) throw new Error('PROMPT.md did not load.')
-  return `${await r.text()}\n## Starting look\n\nThe user tuned this in the playground. Start from it.\n\n\`\`\`js\n${code()}\n\`\`\`\n`
+  return `${await r.text()}\nStart from this look:\n\n\`\`\`js\n${code()}\n\`\`\`\n`
 })
 function save(blob, name) {
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name })

@@ -1,7 +1,8 @@
 import Run from '../../parts/run.jsx'
+import { share } from '../../lib/share.js'
 import './studio.css'
 
-export const metadata = { title: 'Studio', description: 'Drag dithered pieces and your own images onto a board, then save it as a picture or as code.' }
+export const metadata = { title: 'Studio', description: 'Drag dithered pieces and your own images onto a board, then save it as a picture or as code.', ...share('studio', 'The dheet studio: pieces drawn in dots on a board') }
 export default function Page() {
   return <>
     <div className="bar">

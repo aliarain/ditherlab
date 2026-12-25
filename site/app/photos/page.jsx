@@ -1,7 +1,8 @@
 import Run from '../../parts/run.jsx'
+import { share } from '../../lib/share.js'
 import './photos.css'
 
-export const metadata = { title: 'Photos and video', description: 'Dither any image, video or shader in the browser. Open source, no dependencies.' }
+export const metadata = { title: 'Photos and video', description: 'Dither any image, video or shader in the browser. Open source, no dependencies.', ...share('photos', 'One jellyfish dithered in four styles') }
 export default function Page() {
   return <>
     <main>

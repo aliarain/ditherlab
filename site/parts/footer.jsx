@@ -3,7 +3,7 @@ import Load from './load.jsx'
 
 const LINKS = {
   Explore: { Scenery: '/scenery', Shaders: '/shaders', Components: '/components', Studio: '/studio', 'Photos and video': '/photos' },
-  Learn: { Docs: '/docs', 'Prompt for AI': '/PROMPT.md', 'Source code': REPO },
+  Learn: { Docs: '/docs', 'For AI agents': '/llms.txt', 'Source code': REPO },
   'Ali Arain': { 'aliarain.com': ALI, GitHub: 'https://github.com/aliarain', 'X (Twitter)': 'https://x.com/realaliarain' },
 }
 export default function Footer({ kind = 'quaid' }) {

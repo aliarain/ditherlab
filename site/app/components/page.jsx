@@ -1,8 +1,9 @@
 import Run from '../../parts/run.jsx'
 import Footer from '../../parts/footer.jsx'
+import { share } from '../../lib/share.js'
 import './components.css'
 
-export const metadata = { title: 'Components', description: 'Dithered web components for plain HTML and any framework.' }
+export const metadata = { title: 'Components', description: 'Dithered web components for plain HTML and any framework.', ...share('components', '94 components drawn in dots: a globe, clock, cat, charts and more') }
 export default function Page() {
   return <>
     <header>

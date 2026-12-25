@@ -2,10 +2,11 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import Footer from '../../parts/footer.jsx'
 import { REPO } from '../../lib/places.js'
+import { share } from '../../lib/share.js'
 import '../site.css'
 import './docs.css'
 
-export const metadata = { title: 'Docs', description: 'Install dheet, set its colours, use it in React, and look up every component.' }
+export const metadata = { title: 'Docs', description: 'Install dheet, set its colours, use it in React, and look up every component.', ...share('docs', 'dheet docs: import one tag and get a moon drawn in dots') }
 
 const inline = text => text.split('`').map((part, i) => i % 2 ? <code key={i}>{part}</code> : part)
 /** The table comes from the README, so there is one list to keep right. */
@@ -64,7 +65,7 @@ export default async function Page() {
         <pre>{`import { dither } from 'dheet'\n\ndither(document.querySelector('canvas'), {\n  source: '/portrait.jpg', algorithm: 'atkinson', cell: 2,\n})`}</pre>
 
         <h2 id="ai">Use it with AI</h2>
-        <p>Press Copy for AI agent at the top of any page. It copies <a href="/PROMPT.md">one prompt</a> that teaches your agent the tags, every option, and how to design with dots.</p>
+        <p>Press Copy for AI agent at the top of any page. It copies a <a href="/PROMPT.md">short prompt</a> that sends your agent to <a href="/llms.txt">llms.txt</a>, which has every tag, option and recipe.</p>
         <p>For an agent that works in your project, add the prompt to the file it reads: AGENTS.md for Codex and Cursor, CLAUDE.md for Claude Code.</p>
 
         <h2 id="components">All components</h2>

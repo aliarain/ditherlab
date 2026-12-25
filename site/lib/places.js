@@ -22,4 +22,4 @@ export const PLACES = {
   mars: ['Mars', '225 million km away', 'A small base on red ground.'],
 }
 export const NAMES = Object.fromEntries(Object.entries(PLACES).map(([k, [name]]) => [k, name]))
-export const REPO = 'https://github.com/aliarain/ditherlab', ALI = 'https://aliarain.com'
+export const SITE = 'https://dheet.aliarain.com', REPO = 'https://github.com/aliarain/ditherlab', ALI = 'https://aliarain.com'

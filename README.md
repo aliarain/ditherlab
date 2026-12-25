@@ -1,8 +1,23 @@
+<a href="https://dheet.aliarain.com"><img src="site/public/share/home.jpg" width="100%" alt="The word dheet in white 3D dots on blue. Draw your interface in dots."></a>
+
 # dheet
 
-See it at [dheet.aliarain.com](https://dheet.aliarain.com).
-
 A dither engine and 94 web components. Turn images, video, webcam and shaders into ink. No dependencies, no build step.
+
+**[Website](https://dheet.aliarain.com)** · **[Docs](https://dheet.aliarain.com/docs)** · **[Studio](https://dheet.aliarain.com/studio)** · **[For AI agents](llms.txt)**
+
+<img src="video/dheet.gif" width="100%" alt="Shaders and places drawn in dots, one turning into the next: truck art, an eclipse, cubes, Kyoto, Paris, Giza and Mazar-e-Quaid by day and night">
+
+## What you can make
+
+<a href="https://dheet.aliarain.com/components"><img src="site/public/share/components.jpg" width="49%" alt="94 components drawn in dots: a globe, clock, cat, charts and more"></a>
+<a href="https://dheet.aliarain.com/studio"><img src="site/public/share/studio.jpg" width="49%" alt="The studio: pieces drawn in dots on a board"></a>
+<a href="https://dheet.aliarain.com/scenery/quaid"><img src="site/public/share/scenery-quaid.jpg" width="49%" alt="Mazar-e-Quaid in Karachi at night, drawn in dots"></a>
+<a href="https://dheet.aliarain.com/scenery/kyoto"><img src="site/public/share/scenery-kyoto.jpg" width="49%" alt="Kyoto at night, drawn in dots"></a>
+<a href="https://dheet.aliarain.com/shaders"><img src="site/public/share/shaders.jpg" width="49%" alt="Five shaders: truck art, marbles, aurora, eclipse and cubes"></a>
+<a href="https://dheet.aliarain.com/photos"><img src="site/public/share/photos.jpg" width="49%" alt="One jellyfish dithered in four styles"></a>
+
+## Start
 
 ```js
 import { dither, presets } from 'dheet'
@@ -154,7 +169,7 @@ The site is a Next.js app in `site/`. It imports the library from `src/`, so a c
 - **Components:** every tag with its settings and code
 - **Photos and video:** the image engine
 
-On the last one, drop in an image or video, adjust it, then copy the code, save a PNG, SVG or video, or copy a prompt for your AI tool with your settings in it.
+In Photos and video, drop in an image or video, adjust it, then copy the code, save a PNG, SVG or video, or copy a prompt for your AI tool with your settings in it.
 
 ## What is in it
 
@@ -168,7 +183,7 @@ On the last one, drop in an image or video, adjust it, then copy the code, save 
 
 ## Use it with an AI tool
 
-[PROMPT.md](PROMPT.md) is a system prompt that teaches a model the API and how to design with dither. Paste it into your tool's system prompt or project rules. It also lists every option.
+Paste [PROMPT.md](PROMPT.md) into your chat or project rules. It is a few lines that send the model to [llms.txt](llms.txt), which has every tag, option and recipe.
 
 ## How it works
 

@@ -1,9 +1,10 @@
 import Footer from '../../parts/footer.jsx'
 import Tiles from '../../parts/tiles.jsx'
 import { PLACES } from '../../lib/places.js'
+import { share } from '../../lib/share.js'
 import '../site.css'
 
-export const metadata = { title: 'Scenery', description: 'Twenty living landscapes drawn in dots, by day and by night. Use them as a hero or a footer.' }
+export const metadata = { title: 'Scenery', description: 'Twenty living landscapes drawn in dots, by day and by night. Use them as a hero or a footer.', ...share('scenery', 'Five places drawn in dots at night: Kyoto, Mazar-e-Quaid, Paris, Giza and New York') }
 export default function Page() {
   return <>
     <main><section>

@@ -22,26 +22,26 @@ export function CopyPrompt() {
 export default function Agent() {
   const [site, setSite] = useState(''), [note, setNote] = useState('')
   useEffect(() => setSite(location.origin), [])
-  const ask = `Read ${site}/PROMPT.md, then help me use dheet, a library that draws interfaces in dots. Ask me what I am building first.`
+  const ask = `Read ${site}/llms.txt, then help me use dheet. Ask what I am building first.`
   const command = file => () => `curl -s ${site}/PROMPT.md >> ${file}`
   const copy = async (text, next) => {
     try { await write(text); setNote(`Copied. ${next}`) } catch { setNote('Your browser blocked the copy. Open /PROMPT.md and copy it from there.') }
   }
-  const copyPrompt = () => copy(prompt, 'Now paste it into your AI chat.')
+  const copyPrompt = () => copy(prompt, 'Paste it into your AI chat.')
   return <>
     <button className="ai" type="button" aria-label="Copy for AI agent" popoverTarget="agent" onClick={copyPrompt}>Copy for AI<span> agent</span></button>
     <div id="agent" popover="auto" role="dialog" aria-label="Use dheet with AI" onToggle={e => e.newState === 'closed' && setNote('')}>
       <b>Let AI build with dheet</b>
       <p role="status">{note}</p>
-      <p>The prompt teaches any AI every dheet tag and how to use it.</p>
       <button className="main" type="button" onClick={copyPrompt}>Copy prompt again</button>
-      <p>Or start a new chat with it:</p>
+      <p>Start a chat</p>
       <div className="open">{Object.entries(OPEN).map(([name, to]) => <a key={name} href={to + encodeURIComponent(ask)} target="_blank" rel="noreferrer" aria-label={`Open in ${name}`}>{name}</a>)}</div>
-      <p>Using a coding agent? Copy its command and run it in your project folder. The agent will know dheet from then on.</p>
+      <p>Add to a project</p>
       <div className="open two">
         <button type="button" onClick={() => copy(command('CLAUDE.md'), 'Run it in your project folder.')}>Claude Code</button>
         <button type="button" onClick={() => copy(command('AGENTS.md'), 'Run it in your project folder.')}>Codex or Cursor</button>
       </div>
+      <a href="/llms.txt">Full reference (llms.txt)</a>
     </div>
   </>
 }

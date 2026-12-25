@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { addMonths, dayOf } from '../src/ui/calendar.js'
 import { moonPhase, qr } from '../src/ui/index.js'
 import { rows, star, within } from '../src/ui/base.js'
@@ -50,8 +50,8 @@ test('presets only use options that exist', () => {
   }
 })
 
-test('PROMPT.md and index.d.ts name every option, algorithm, shape, scene and preset', () => {
-  for (const file of ['PROMPT.md', 'src/index.d.ts']) {
+test('llms.txt and index.d.ts name every option, algorithm, shape, scene and preset', () => {
+  for (const file of ['llms.txt', 'src/index.d.ts']) {
     const text = readFileSync(new URL('../' + file, import.meta.url), 'utf8')
     for (const word of [...Object.keys(defaults), ...ALGORITHMS, ...SHAPES, ...Object.keys(scenes), ...Object.keys(presets)]) {
       assert.match(text, new RegExp(`\\b${word}\\b`), `${file} is missing ${word}`)
@@ -65,7 +65,7 @@ test('every component is documented, typed and shown in the gallery', () => {
   assert.equal(tags.size, 94)
   const index = read('src/ui/index.js')
   for (const tag of tags) assert.match(index, new RegExp(`/${tag.slice(7)}\\.js`), `index.js is missing ${tag}`)
-  for (const file of ['README.md', 'PROMPT.md', 'site/lib/catalog.js', 'src/ui/index.d.ts']) {
+  for (const file of ['README.md', 'llms.txt', 'site/lib/catalog.js', 'src/ui/index.d.ts']) {
     for (const tag of tags) assert.match(read(file), new RegExp(`\\b${tag}\\b`), `${file} is missing ${tag}`)
   }
 })
@@ -130,7 +130,7 @@ test('every scene has a file, and is listed in the docs and the gallery', async 
   for (const f of files) {
     const place = (await import(`../src/ui/scenes/${f}.js`)).default
     assert.equal(typeof place.paint + typeof place.live, 'functionfunction', f)
-    for (const doc of ['README.md', 'PROMPT.md']) assert.ok(read(doc).includes('`' + f + '`'), `${doc} is missing ${f}`)
+    for (const doc of ['README.md', 'llms.txt']) assert.ok(read(doc).includes('`' + f + '`'), `${doc} is missing ${f}`)
   }
 })
 
@@ -146,7 +146,18 @@ test('every shader has a file, four colours and a scene, and is listed in the do
     const art = await DitherShader.load(f)
     assert.ok(art.colors.length === 4 && art.colors.every(c => /^#[0-9a-f]{6}$/.test(c)), f)
     assert.match(art.glsl, /vec3 scene\(vec2 p, float t\)/, f)
-    for (const doc of ['README.md', 'PROMPT.md']) assert.ok(read(doc).includes('`' + f + '`'), `${doc} is missing ${f}`)
+    for (const doc of ['README.md', 'llms.txt']) assert.ok(read(doc).includes('`' + f + '`'), `${doc} is missing ${f}`)
   }
   await assert.rejects(DitherShader.load('constructor'), /no shader/)
+})
+
+test('the prompt people copy stays short and points to the full reference', () => {
+  const prompt = readFileSync(new URL('../PROMPT.md', import.meta.url), 'utf8')
+  assert.ok(prompt.split(/\s+/).length < 150)
+  assert.ok(prompt.includes('https://dheet.aliarain.com/llms.txt'))
+})
+
+test('every page has a picture to share', async () => {
+  const { PLACES } = await import('../site/lib/places.js'), { SHADERS } = await import('../site/lib/shaders.js')
+  for (const name of ['home', 'docs', 'components', 'studio', 'photos', 'scenery', 'shaders', ...Object.keys(PLACES).map(k => 'scenery-' + k), ...Object.keys(SHADERS).map(k => 'shaders-' + k)]) assert.ok(existsSync(new URL(`../site/public/share/${name}.jpg`, import.meta.url)), `run: node scripts/share.mjs ${name}`)
 })

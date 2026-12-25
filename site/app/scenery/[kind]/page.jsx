@@ -1,14 +1,15 @@
 import Footer from '../../../parts/footer.jsx'
 import Place from '../../../parts/place.jsx'
 import { PLACES } from '../../../lib/places.js'
+import { share } from '../../../lib/share.js'
 import '../../site.css'
 import './place.css'
 
 export const dynamicParams = false
 export const generateStaticParams = () => Object.keys(PLACES).map(kind => ({ kind }))
 export async function generateMetadata({ params }) {
-  const [name, where, about] = PLACES[(await params).kind]
-  return { title: `${name}, ${where}`, description: about }
+  const { kind } = await params, [name, where, about] = PLACES[kind]
+  return { title: `${name}, ${where}`, description: about, ...share('scenery-' + kind, `${name} at night, drawn in dots`) }
 }
 export default async function Page({ params }) {
   const { kind } = await params, all = Object.keys(PLACES), i = all.indexOf(kind), near = by => all[(i + by + all.length) % all.length]

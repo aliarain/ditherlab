@@ -8,10 +8,11 @@
     "./ui": { "types": "./src/ui/index.d.ts", "default": "./src/ui/index.js" },
     "./ui/*": { "types": "./src/ui/index.d.ts", "default": "./src/ui/*.js" },
     "./auto": "./src/ui/auto.js",
-    "./PROMPT.md": "./PROMPT.md"
+    "./PROMPT.md": "./PROMPT.md",
+    "./llms.txt": "./llms.txt"
   },
   "types": "./src/index.d.ts",
-  "files": ["src", "PROMPT.md"],
+  "files": ["src", "PROMPT.md", "llms.txt"],
   "scripts": { "test": "node --test", "dev": "npm --prefix site run dev" },
   "keywords": ["dither", "dithering", "halftone", "bayer", "blue-noise", "floyd-steinberg", "atkinson", "ascii", "webgl", "shader", "web-components", "charts"],
   "repository": { "type": "git", "url": "git+https://github.com/aliarain/ditherlab.git" },
