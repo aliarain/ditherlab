@@ -1,15 +1,23 @@
 // node video/render.mjs [out.mp4]          the whole film, with music
+// node video/render.mjs sound              puts new music in the film that is already there
 // node video/render.mjs stills 0.5 3 7     single frames at those beats, to look at
 import { createServer } from 'node:http'
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
+import { copyFile, readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { extname, join, normalize } from 'node:path'
 import { track } from './music.mjs'
 
 const root = join(import.meta.dirname, '..'), args = process.argv.slice(2), tmp = join(tmpdir(), 'dheet-video-' + process.pid)
+const film = join(root, 'video/dheet-launch.mp4'), wav = join(tmp, 'music.wav'), sound = ['-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart']
+const ffmpeg = (inputs, stdin = 'ignore') => { const p = spawn('ffmpeg', ['-v', 'error', '-y', ...inputs], { stdio: [stdin, 'inherit', 'inherit'] }); return [p, new Promise((ok, no) => p.on('exit', c => c ? no(new Error('ffmpeg failed')) : ok()))] }
 const kinds = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' }
 await mkdir(tmp, { recursive: true })
+if (args[0] === 'sound') {
+  await writeFile(wav, track())
+  await ffmpeg(['-i', film, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', ...sound, join(tmp, 'film.mp4')])[1]
+  await copyFile(join(tmp, 'film.mp4'), film); await rm(tmp, { recursive: true }); console.log(film); process.exit()
+}
 const server = createServer(async (q, r) => {
   const path = normalize(new URL(q.url, 'http://x').pathname)
   try { const file = await readFile(join(root, path)); r.writeHead(200, { 'Content-Type': kinds[extname(path)] ?? 'application/octet-stream' }).end(file) } catch { r.writeHead(404).end() }
@@ -42,10 +50,9 @@ try {
       await writeFile(join(process.env.OUT ?? '.', `still-${b}.jpg`), Buffer.from(await run('picture()'), 'base64'))
     }
   } else {
-    const file = args[0] ?? join(root, 'video/dheet-launch.mp4'), wav = join(tmp, 'music.wav')
+    const file = args[0] ?? film
     await writeFile(wav, track())
-    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '60', '-i', '-', '-i', wav, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '24M', '-bufsize', '48M', '-af', 'acompressor=threshold=-16dB:ratio=2.2:attack=18:release=160:makeup=1.6,equalizer=f=260:t=q:w=1:g=-2,treble=g=1.5:f=9000,loudnorm=I=-14:TP=-2:LRA=9,aresample=48000,alimiter=limit=0.75:level=false', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] })
-    const done = new Promise((ok, no) => ff.on('exit', c => c ? no(new Error('ffmpeg failed')) : ok()))
+    const [ff, done] = ffmpeg(['-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '60', '-i', '-', '-i', wav, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '24M', '-bufsize', '48M', ...sound, file], 'pipe')
     for (let i = 0; i < total; i++) {
       const jpg = Buffer.from(await run(`frame(${i}).then(picture)`), 'base64')
       if (!ff.stdin.write(jpg)) await new Promise(r => ff.stdin.once('drain', r))
