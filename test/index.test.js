@@ -62,7 +62,7 @@ test('llms.txt and index.d.ts name every option, algorithm, shape, scene and pre
 test('every component is documented, typed and shown in the gallery', () => {
   const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
   const tags = new Set(components.flatMap(f => read(`src/ui/${f}`).match(/(?<=(register|define)\(')dither-[a-z]+(?=')/g) ?? []))
-  assert.equal(tags.size, 100)
+  assert.equal(tags.size, 110)
   const index = read('src/ui/index.js')
   for (const tag of tags) assert.match(index, new RegExp(`/${tag.slice(7)}\\.js`), `index.js is missing ${tag}`)
   for (const file of ['README.md', 'llms.txt', 'site/lib/catalog.js', 'src/ui/index.d.ts']) {
@@ -123,7 +123,7 @@ test('every scene has a file, and is listed in the docs and the gallery', async 
   const files = readdirSync(new URL('../src/ui/scenes/', import.meta.url)).map(f => f.replace('.js', '')).filter(f => f !== 'kit').sort()
   const { DitherScene } = await import('../src/ui/scene.js')
   assert.deepEqual([...DitherScene.places].sort(), files)
-  assert.equal(files.length, 20)
+  assert.equal(files.length, 30)
   const shown = sections.flatMap(s => s.items).find(i => i[1].startsWith('<dither-scene'))[3].kind
   assert.deepEqual(shown, DitherScene.places)
   assert.deepEqual(Object.keys((await import('../site/lib/places.js')).PLACES).sort(), files)

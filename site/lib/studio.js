@@ -9,7 +9,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const desk = $('#desk'), board = $('#board'), side = $('#side'), frame = $('#frame'), list = $('#list')
 
 /* Everything that can go on the board. How a piece grows: `font` pieces scale their text, `width` pieces find their own height, `box` pieces fill any size. */
-const FONT = 'button hold badge menu tooltip radio pages tabs stepper spark countdown text flap'.split(' ')
+const FONT = 'button hold badge menu tooltip radio pages tabs stepper spark countdown text flap copy'.split(' ')
 const WIDTH = 'field select date accordion calendar frame scratch heat map marquee'.split(' ')
 const SKIP = 'dialog toast reveal photo compare scene shader mirror'.split(' ') // need a page around them, or a photo of their own
 const engine = { algorithm: ALGORITHMS, shape: SHAPES.filter(s => s !== 'number' && s !== 'glyph'), cell: [1, 30, .5], contrast: [.2, 3, .05], brightness: [-.5, .5, .01], invert: true }

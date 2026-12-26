@@ -11,7 +11,7 @@ const hanken = localFont({ src: './fonts/hanken-grotesk-latin.woff2', weight: '1
 export const metadata = {
   metadataBase: new URL(SITE), alternates: { canonical: './', types: { 'text/plain': '/llms.txt' } }, twitter: { card: 'summary_large_image' }, ...share('home', 'The word dheet in white 3D dots on blue. Draw your interface in dots.'),
   title: { default: 'dheet, a library that draws in dots', template: '%s | dheet' },
-  description: '100 web components, 20 living landscapes, 24 shaders and an image engine, all drawn in dots. Open source, no dependencies.',
+  description: '110 web components, 30 living landscapes, 24 shaders and an image engine, all drawn in dots. Open source, no dependencies.',
   authors: [{ name: 'Ali Arain', url: 'https://aliarain.com' }], creator: 'Ali Arain',
 }
 

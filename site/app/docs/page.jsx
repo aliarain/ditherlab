@@ -51,7 +51,7 @@ export default async function Page() {
         <pre>{`'use client'\nimport { useEffect, useRef } from 'react'\n\nexport default function Seat({ onPick }) {\n  const ref = useRef(null)\n  useEffect(() => {\n    import('dheet/ui/select')\n    const el = ref.current, pick = () => onPick(el.value)\n    el.addEventListener('change', pick)\n    return () => el.removeEventListener('change', pick)\n  }, [onPick])\n  return <dither-select ref={ref} label="Seat" options="Window,Aisle" />\n}`}</pre>
 
         <h2 id="scenery">Scenery</h2>
-        <p>One tag, <a href="/scenery">twenty places</a>. Use your own picture with <code>src</code>.</p>
+        <p>One tag, <a href="/scenery">thirty places</a>. Use your own picture with <code>src</code>.</p>
         <pre>{`<dither-scene kind="quaid" style="width: 100%; height: 480px"></dither-scene>\n<dither-scene src="/my-town.jpg" night="off" fade="0.3"></dither-scene>`}</pre>
 
         <h2 id="shaders">Shaders</h2>

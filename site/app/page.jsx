@@ -10,7 +10,7 @@ import { ALI, REPO, SITE } from '../lib/places.js'
 // Tells search engines and AI tools what this is, who made it and where the code lives
 const ABOUT = {
   '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'dheet', url: SITE, codeRepository: REPO, image: SITE + '/share/home.jpg',
-  description: 'A dither engine and 100 web components that draw interfaces in dots. 20 animated landscapes and 24 shaders. No dependencies.',
+  description: 'A dither engine and 110 web components that draw interfaces in dots. 30 animated landscapes and 24 shaders. No dependencies.',
   programmingLanguage: 'JavaScript', runtimePlatform: 'Web browser', license: 'https://opensource.org/license/mit', isAccessibleForFree: true,
   author: { '@type': 'Person', name: 'Ali Arain', url: ALI },
 }
@@ -21,10 +21,10 @@ export default function Page() {
     <main>
       <Hero />
       <section>
-        <h2>Twenty places, day and night</h2>
+        <h2>Thirty places, day and night</h2>
         <p>Boats sail, windmills turn, and the dots move away from your pointer. At night the windows light up. Turn off dark mode to see them by day.</p>
         <Tiles kinds={['coast', 'egypt', 'rome', 'santorini', 'paris', 'holland', 'newyork']} />
-        <a className="go more" href="/scenery">See all twenty</a>
+        <a className="go more" href="/scenery">See all thirty</a>
       </section>
       <section>
         <h2>Backgrounds in full colour</h2>
@@ -41,7 +41,7 @@ export default function Page() {
           <h2>The everyday parts too</h2>
           <pre>{`import 'dheet/ui/scene'\n\n<dither-scene kind="kyoto"></dither-scene>`}</pre>
           <p>Plain HTML tags that work in any framework. No dependencies, and you load only the parts you use.</p>
-          <a className="go" href="/components">Browse all 100</a>
+          <a className="go" href="/components">Browse all 110</a>
         </div>
         <div className="show">
           <dither-area class="wide" values="12,18,14,26,31,28,40,38,52,61,58,74" label="A rising chart" />

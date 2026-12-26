@@ -12,7 +12,7 @@ export default {
     k.land(x => 58 - Math.max(0, 5 * Math.sin((x - 70) / 40 * Math.PI)), CLIFF, (x, y) => .5 + k.wave(y * 2) * .3, { from: 70, to: 110, low: 58.4 })
     // The cliff, falling from the village to the sea
     const top = x => 78 - 40 * Math.min(1, Math.max(0, (x - 84) / 120)) ** .8
-    const pts = [[84, 90]]; for (let x = 84; x <= WIDE; x += 3) pts.push([x, top(x) + k.wave(x * .4)]); pts.push([WIDE, HIGH], [72, HIGH])
+    const pts = [[74, 93], [79, 86]]; for (let x = 84; x <= WIDE; x += 3) pts.push([x, top(x) + k.wave(x * .4)]); pts.push([WIDE, HIGH], [72, HIGH])
     k.daub(pts, CLIFF, (x, y) => .55 + k.wave(y * .5 + x * .04) * .35, { size: 1, turn: 1.2, long: 3 })
     for (let i = 0; i < 7; i++) k.rock(66 + i * 9, HIGH + 1, r(9, 15), r(4, 9), CLIFF)
     // Houses stacked down the slope, farthest first

@@ -1,7 +1,7 @@
 {
   "name": "dheet",
   "version": "0.1.0",
-  "description": "A dither engine and 100 web components. Turn images, video, webcam and shaders into ink. WebGL2, no dependencies.",
+  "description": "A dither engine and 110 web components. Turn images, video, webcam and shaders into ink. WebGL2, no dependencies.",
   "type": "module",
   "exports": {
     ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },

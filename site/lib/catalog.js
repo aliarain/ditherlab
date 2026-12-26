@@ -10,7 +10,7 @@ const candles = Array.from({ length: 28 }, (_, i) => { const o = last, c = +(o +
 
 const midnight = `${new Date().getFullYear() + 1}-01-01T00:00:00`
 
-const places = 'coast egypt kyoto rome petra maya santorini agra wall castle venice paris istanbul holland fjord alps savanna newyork quaid mars'.split(' ')
+const places = 'coast egypt kyoto rome petra maya santorini agra wall castle venice paris istanbul holland fjord alps savanna newyork quaid mars lahore hunza london goldengate sydney rio dubai hongkong cappadocia reef'.split(' ')
 
 const shaders = 'marbles bangles prism bubbles chai monsoon silk ebru aurora lanterns eclipse jali kites origami truckart ralli cubes stepwell bricks honey fireflies starlings sparkler puddle'.split(' ')
 
@@ -22,6 +22,8 @@ export const sections = [
     [4, '<dither-date label="Due date"></dither-date>', 'Opens a calendar in your language. Arrow keys move by day, Page Up and Down by month.', { label: '', value: '', min: '', max: '', placeholder: '', disabled: true }, 'width:260px'],
     [4, '<dither-stepper label="Guests" value="2" min="1" max="12"></dither-stepper>', 'A number with minus and plus. You can type in it too.', { value: [1, 12, 1], disabled: true }, AS],
     [4, '<dither-radio label="Delivery" options="Standard,Express,Pick up"></dither-radio>', 'The chosen one fills with a drop of ink.', { options: '', disabled: true }, AS],
+    [4, '<dither-code length="6" label="Code from your phone"></dither-code>', 'Boxes for a one-time code. Paste works, and phones offer the code from the message. Fires done.', { length: [3, 10, 1], value: '', disabled: true }, 'width:min(100%,324px);height:64px'],
+    [4, '<dither-copy text="npm i github:aliarain/ditherlab">Copy install command</dither-copy>', 'Copies its text and says so.', { text: '', disabled: true }, AS],
     [4, '<dither-calendar></dither-calendar>', 'A month on the page. The ink slides to the day you pick.', { value: '', min: '', max: '' }, 'width:min(100%,364px)'],
     [4, '<dither-qr text="https://github.com/aliarain/ditherlab"></dither-qr>', 'A QR code that scans. It settles out of noise.', { text: '' }, 'width:min(100%,340px)'],
     [4, '<dither-menu label="Actions" items="Rename,Duplicate,Move,Delete"></dither-menu>', 'A list of actions. Arrow keys and typing a letter both work. Fires pick.', { label: '', items: '' }, AS],
@@ -44,6 +46,7 @@ export const sections = [
     [3, '<dither-knob label="Gain" value="64"></dither-knob>', 'A dial. Drag sideways or use the arrow keys.', { value: pct }, 'width:240px'],
     [3, '<dither-pad label="Position" x="0.7" y="0.6"></dither-pad>', 'Two values at once.', { x: [0, 1, .01], y: [0, 1, .01] }, SQ],
     [6, '<dither-slider label="Volume" value="64"></dither-slider>', 'The track gets denser towards the value.', { value: pct, disabled: true }, 'width:100%;height:56px'],
+    [6, '<dither-range label="Price" min="0" max="500" from="80" to="320"></dither-range>', 'A slider with two ends. One cannot pass the other.', { min: [0, 100, 1], max: [100, 1000, 10], from: [0, 1000, 5], to: [0, 1000, 5], disabled: true }, 'width:100%;height:56px'],
     [12, '<dither-drop label="Upload a file"></dither-drop>', 'Ink gathers at the edges when a file is over it.', { multiple: true, accept: '' }, WIDE],
   ] },
   { title: 'Waiting', paper: '#ffe9dc', ink: '#a3222b', accent: '#1d4ed8', items: [
@@ -68,6 +71,8 @@ export const sections = [
     [6, '<dither-stream series="4,8,6,9,12,8,5; 6,5,9,7,5,9,11; 3,4,3,8,9,6,4; 5,3,4,4,7,5,8" labels="Web,Mail,Search,Ads"></dither-stream>', 'Stacked areas around a centre line.', { series: '', labels: '' }, WIDE],
     [6, `<dither-scatter points="${points}"></dither-scatter>`, 'Points glow, so clusters stand out.', { points: '' }, WIDE],
     [6, '<dither-tree values="42,23,14,9,7,5" labels="Rent,Food,Travel,Books,Music,Other"></dither-tree>', 'Each value gets its share of the area.', { values: '', labels: '' }, WIDE],
+    [12, '<dither-flow links="Search,Site,60; Social,Site,30; Ads,Site,25; Site,Trial,55; Site,Gone,60; Trial,Paid,32; Trial,Stopped,23"></dither-flow>', 'Where things go. Bands are as thick as their number.', { links: '' }, WIDE],
+    [6, '<dither-bubbles values="42,23,14,9,7,5,4,3" labels="Rent,Food,Travel,Books,Music,Games,Gym,Other"></dither-bubbles>', 'Balls sized by value. They make room for your pointer.', { values: '', labels: '' }, WIDE],
     [6, '<dither-funnel values="1200,760,410,180" labels="Visited,Signed up,Tried,Paid"></dither-funnel>', 'Steps that narrow, first to last.', { values: '', labels: '' }, WIDE],
     [4, '<dither-donut values="46,27,18,9" labels="Search,Direct,Social,Mail"></dither-donut>', 'Shares of a whole, dark to light.', { values: '', labels: '' }, SQ],
     [4, '<dither-radar values="8,6,9,4,7,5" labels="Speed,Range,Grip,Cost,Comfort,Noise" max="10"></dither-radar>', 'Several qualities at once.', { values: '', labels: '', max: [1, 20, 1] }, SQ],
@@ -77,7 +82,7 @@ export const sections = [
     [12, `<dither-heat values="${year}"></dither-heat>`, 'A year in days, seven to a column.', { values: '' }, 'width:100%'],
   ] },
   { title: 'Scenery', paper: '#ffffff', ink: '#2a35c9', accent: '#ff6b3d', items: [
-    [12, '<dither-scene kind="kyoto"></dither-scene>', 'Twenty living places. Dark pages see them at night.', { kind: places, night: ['auto', 'on', 'off'], fade: [0, 1, .05, .45], focus: [0, 1, .05, .55], mono: true }, 'width:100%;height:min(70vh,560px)', '<dither-scene kind="kyoto" style="width:100%;height:480px"></dither-scene>'],
+    [12, '<dither-scene kind="kyoto"></dither-scene>', 'Thirty living places. Dark pages see them at night.', { kind: places, night: ['auto', 'on', 'off'], fade: [0, 1, .05, .45], focus: [0, 1, .05, .55], mono: true }, 'width:100%;height:min(70vh,560px)', '<dither-scene kind="kyoto" style="width:100%;height:480px"></dither-scene>'],
   ] },
   { title: 'Shaders', paper: '#ffffff', ink: '#2a35c9', accent: '#ff6b3d', items: [
     [12, '<dither-shader kind="silk"></dither-shader>', 'Twenty-four moving backgrounds in full colour.', { kind: shaders, shape: ['square', 'dot', 'glyph'], speed: [0, 3, .1, 1], levels: [2, 16, 1, 4], colors: '' }, 'width:100%;height:min(70vh,560px)', '<dither-shader kind="silk" style="width:100%;height:420px"></dither-shader>'],
@@ -98,9 +103,11 @@ export const sections = [
   ] },
   { title: 'Characters', paper: '#f4d9ff', ink: '#4b1670', accent: '#e23a2e', items: [
     [12, '<dither-dragon></dither-dragon>', 'Chases your pointer. Left alone, it follows its pearl.', {}, 'width:100%;height:min(60vh,460px)'],
+    [12, '<dither-jelly></dither-jelly>', 'The big one swims to your pointer, a push at a time.', { many: [1, 5, 1] }, 'width:100%;height:min(60vh,460px)'],
     [4, '<dither-cat></dither-cat>', 'Naps until your pointer comes near, then watches it.', { asleep: true }, SQ],
     [4, '<dither-ghost></dither-ghost>', 'Shy. Covers its eyes when you get close. Good for empty pages.', {}, 'width:300px;height:366px'],
     [4, '<dither-eye></dither-eye>', 'Follows the pointer and blinks. Close it over a password field.', { closed: true }, SQ],
+    [4, '<dither-breathe pattern="4,4,4,4"></dither-breathe>', 'A flower to breathe with. Seconds in, hold, out, hold.', { pattern: '' }, SQ],
     [4, '<dither-plant value="100"></dither-plant>', 'Grows with a value. Good for streaks and goals.', { value: pct }, SQ],
     [4, '<dither-voice level="0.4"></dither-voice>', 'Set level as audio comes in.', { level: [0, 1, .01] }, SQ],
     [4, '<dither-snowglobe></dither-snowglobe>', 'Drag it or click it to shake the snow up.', {}, SQ],
@@ -112,6 +119,9 @@ export const sections = [
   { title: 'Playthings', paper: '#160b08', ink: '#ffb27a', accent: '#ff4d2e', items: [
     [6, '<dither-mirror></dither-mirror>', 'Your camera, live in ink. The picture never leaves the page.', { contrast: [.5, 3, .05], invert: true }, 'width:min(100%,640px)'],
     [6, '<dither-piano></dither-piano>', 'Play it with your pointer, or with A to K on your keyboard.', { octaves: [1, 5, 1], muted: true }, WIDE],
+    [12, '<dither-beat></dither-beat>', 'A drum machine. Press Play, then change the squares.', { bpm: [40, 240, 1], pattern: '' }, 'width:100%;height:320px'],
+    [6, '<dither-wheel options="Pizza,Sushi,Biryani,Tacos,Ramen,Salad,Burger"></dither-wheel>', 'Press it to spin. Fires pick, or stops where your server says.', { options: '' }, SQ],
+    [6, '<dither-blocks></dither-blocks>', 'Falling blocks. Plays itself until you press an arrow key.', {}, 'width:240px;height:480px'],
     [6, '<dither-fireworks auto></dither-fireworks>', 'Click for a burst, or call burst() when something goes right.', { auto: true }, WIDE],
     [6, '<dither-flock birds="90"></dither-flock>', 'Birds that fly together. Your pointer is a hawk.', { birds: [10, 200, 5] }, WIDE],
     [6, '<dither-snake></dither-snake>', 'Plays itself. Click it and press an arrow key to take over.', {}, WIDE],

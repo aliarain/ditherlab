@@ -2,7 +2,7 @@
 
 # dheet
 
-A dither engine and 100 web components. Turn images, video, webcam and shaders into ink. No dependencies, no build step.
+A dither engine and 110 web components. Turn images, video, webcam and shaders into ink. No dependencies, no build step.
 
 **[Website](https://dheet.aliarain.com)** · **[Docs](https://dheet.aliarain.com/docs)** · **[Studio](https://dheet.aliarain.com/studio)** · **[For AI agents](llms.txt)**
 
@@ -10,7 +10,7 @@ A dither engine and 100 web components. Turn images, video, webcam and shaders i
 
 ## What you can make
 
-<a href="https://dheet.aliarain.com/components"><img src="site/public/share/components.jpg" width="49%" alt="100 components drawn in dots: a globe, clock, cat, charts and more"></a>
+<a href="https://dheet.aliarain.com/components"><img src="site/public/share/components.jpg" width="49%" alt="110 components drawn in dots: a globe, clock, cat, charts and more"></a>
 <a href="https://dheet.aliarain.com/studio"><img src="site/public/share/studio.jpg" width="49%" alt="The studio: pieces drawn in dots on a board"></a>
 <a href="https://dheet.aliarain.com/scenery/quaid"><img src="site/public/share/scenery-quaid.jpg" width="49%" alt="Mazar-e-Quaid in Karachi at night, drawn in dots"></a>
 <a href="https://dheet.aliarain.com/scenery/kyoto"><img src="site/public/share/scenery-kyoto.jpg" width="49%" alt="Kyoto at night, drawn in dots"></a>
@@ -67,6 +67,8 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-date` | `label`, `value`, `min`, `max`, `placeholder`, `name`, `disabled` | Field that opens a calendar. Dates are text like `2027-01-31`. Property: `value` |
 | `dither-calendar` | `value`, `min`, `max` | A month on the page. Property: `value`. Event: `change` |
 | `dither-radio` | same as `dither-tabs` | List to pick one from |
+| `dither-code` | `length`, `value`, `name`, `label`, `disabled` | Boxes for a one-time code. Paste and phone autofill work. Property: `value`. Event: `done` with the code |
+| `dither-copy` | `text`, `disabled` | Button that copies `text`. Events: `copied`, `error` |
 | `dither-stepper` | same as `dither-slider` | Number with minus and plus |
 | `dither-swipe` | `value`, `disabled` | Slide to confirm. Event: `confirm` |
 | `dither-dialog` | `label`, `open` | Modal. Methods: `show()`, `close()`. Event: `close` |
@@ -82,6 +84,7 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-slider` | `min`, `max`, `step`, `value`, `name`, `label` | Range input. Property: `value` |
 | `dither-drop` | `accept`, `multiple`, `name`, `label` | File drop area. Property: `files` |
 | `dither-tabs` | `options`, `value`, `name`, `label`, `disabled` | Pick one of a few. Property: `value`. Event: `change` |
+| `dither-range` | `min`, `max`, `step`, `from`, `to`, `name`, `label`, `disabled` | Slider with two ends. Property: `value`, a pair. A form gets two values under one name |
 | `dither-like` | `checked`, `name`, `value`, `label`, `disabled` | Heart that fills and throws sparks. Property: `checked`. Set its colour with `--like` |
 | `dither-knob` | same as `dither-slider` | Dial |
 | `dither-rating` | same as `dither-slider`, `max` is the number of stars | Stars |
@@ -98,6 +101,8 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-rocket` | `value`, `max` | Progress as a launch |
 | `dither-bars`, `dither-area`, `dither-donut`, `dither-radar` | `values`, `labels`, `max` | Charts with hover values |
 | `dither-heat` | `values` | Calendar heatmap, seven values a column |
+| `dither-flow` | `links`: `from,to,number` with `;` between | Flow (Sankey) chart |
+| `dither-bubbles` | `values`, `labels` | Balls sized by value |
 | `dither-skyline` | `values` | A year as a 3D city, one tower a day. Takes the same values as `dither-heat` |
 | `dither-gauge` | `value`, `max` | Dial |
 | `dither-scatter` | `points`: `x,y; x,y` | Scatter plot |
@@ -121,7 +126,7 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-globe` | `points`: `lon,lat; lon,lat` | Turning globe with pins. Drag to spin |
 | `dither-orbit` | `date` | Planet positions today, or on a date. Distances are not to scale |
 | `dither-city` | `hour` | Skyline that lights up at night |
-| `dither-scene` | `kind`, `src`, `night`: auto, on, off, `fade`, `focus`, `mono` | Living landscape in colour dots that fades into the page at the top. Made for heroes and footers. Kinds: `coast`, `egypt`, `kyoto`, `rome`, `petra`, `maya`, `santorini`, `agra`, `wall`, `castle`, `venice`, `paris`, `istanbul`, `holland`, `fjord`, `alps`, `savanna`, `newyork`, `quaid`, `mars`. Give `src` to use your own picture. Dark pages see it at night. Method: `replay()` |
+| `dither-scene` | `kind`, `src`, `night`: auto, on, off, `fade`, `focus`, `mono` | Living landscape in colour dots that fades into the page at the top. Made for heroes and footers. Kinds: `coast`, `egypt`, `kyoto`, `rome`, `petra`, `maya`, `santorini`, `agra`, `wall`, `castle`, `venice`, `paris`, `istanbul`, `holland`, `fjord`, `alps`, `savanna`, `newyork`, `quaid`, `mars`, `lahore`, `hunza`, `london`, `goldengate`, `sydney`, `rio`, `dubai`, `hongkong`, `cappadocia`, `reef`. Give `src` to use your own picture. Dark pages see it at night. Method: `replay()` |
 | `dither-shader` | `kind`, `colors`, `speed`, `levels`: 2 to 16, `shape`: square, dot, glyph | Moving background in full colour, drawn in dots. `colors` is a background and three inks, as hex. Kinds: `marbles`, `bangles`, `prism`, `bubbles`, `chai`, `monsoon`, `silk`, `ebru`, `aurora`, `lanterns`, `eclipse`, `jali`, `kites`, `origami`, `truckart`, `ralli`, `cubes`, `stepwell`, `bricks`, `honey`, `fireflies`, `starlings`, `sparkler`, `puddle` |
 | `dither-aquarium` | `fish` | Fish that avoid the pointer |
 | `dither-solid` | `kind`: torus, cube, knot, drop | Turning 3D shape. Drag to spin |
@@ -133,6 +138,8 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-vinyl` | `playing` | Record player |
 | `dither-eye` | `closed` | Eye that follows the pointer |
 | `dither-cat` | `asleep` | Cat that wakes and watches the pointer |
+| `dither-jelly` | `many` 1 to 5 | Jellyfish. The big one swims to the pointer |
+| `dither-breathe` | `pattern`: seconds in, hold, out, hold | Breathing exercise |
 | `dither-dragon` | | Long dragon that chases the pointer |
 | `dither-mirror` | `contrast`, `invert` | The visitor's camera, live in ink. Starts when they press its button. Needs https. Methods: `start()`, `stop()`, `snapshot()` gives a PNG blob. Events: `start`, `error` |
 | `dither-ghost` | | Shy ghost for empty pages |
@@ -141,6 +148,9 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-lava` | | Lava lamp |
 | `dither-flock` | `birds` | Flocking birds |
 | `dither-fireworks` | `auto` | Fireworks on click. Method: `burst(x, y)` |
+| `dither-beat` | `bpm`, `pattern`: four rows of `x` and `.` with `\|` between | Drum machine with sound. Property: `pattern`. Methods: `play()`, `stop()`. Event: `change` |
+| `dither-wheel` | `options` | Wheel that picks one. Method: `spin(position)`. Event: `pick` with the choice |
+| `dither-blocks` | | Falling blocks. Plays itself until someone takes over. Event: `score` with the rows cleared |
 | `dither-piano` | `octaves` 1 to 5, `muted` | Piano with sound. Play with the pointer or keys A to K. Method: `play(note)`, 0 is the lowest C. Event: `note`, a MIDI number |
 | `dither-snake` | | Snake. Plays itself until someone takes over. Event: `score` |
 | `dither-dice`, `dither-coin` | `value` | Click to roll or flip. Methods: `roll()`, `flip()`. Events: `roll`, `flip` |
@@ -169,7 +179,7 @@ npm run dev
 
 The site is a Next.js app in `site/`. It imports the library from `src/`, so a change there shows at once. Open http://localhost:4173. It has four pages:
 
-- **Home:** the 20 places from `dither-scene`
+- **Home:** the 30 places from `dither-scene`
 - **Shaders:** the 24 backgrounds from `dither-shader`, with colours, code, picture and video
 - **Studio:** drag pieces and your own images onto a board, then save a picture or copy the HTML
 - **Components:** every tag with its settings and code

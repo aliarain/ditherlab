@@ -13,7 +13,7 @@ export default function Footer({ kind = 'quaid' }) {
         <div><b>dheet</b><p>Buttons, charts, photos and whole places, drawn in dots.</p><p className="by">Built and maintained by <a href={ALI}>Ali Arain</a></p></div>
         <div className="links">{Object.entries(LINKS).map(([title, links]) => <div key={title}><h3>{title}</h3><ul>{Object.entries(links).map(([name, to]) => <li key={name}><a href={to}>{name}</a></li>)}</ul></div>)}</div>
       </div>
-      <dither-scene kind={kind} cell="3.5" />
+      <dither-scene kind={kind} cell="2.6" />
       <small>© 2026 Ali Arain. MIT licence.</small>
       <Load parts="scene" />
     </footer>

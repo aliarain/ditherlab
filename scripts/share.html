@@ -26,9 +26,9 @@ const scene = (k, cell = 4) => `<dither-scene class="full" kind="${k}" night="on
 const grid = tags => `<div id="art" class="grid">${tags.map(t => `<dither-${t}></dither-${t.split(' ')[0]}>`).join('')}</div>`
 // [title, line under it, picture, put the words on a plain block]
 const CARDS = {
-  scenery: ['20 places', 'By day and by night', strips(['kyoto', 'quaid', 'paris', 'egypt', 'newyork'].map(k => scene(k))), true],
+  scenery: ['30 places', 'By day and by night', strips(['kyoto', 'quaid', 'paris', 'egypt', 'newyork'].map(k => scene(k))), true],
   shaders: ['24 shaders', 'Glass, smoke, light, paper and blocks', strips(['truckart', 'marbles', 'aurora', 'eclipse', 'cubes'].map(shader)), true],
-  components: ['100 components', 'Plain HTML tags for any framework', grid(['globe', 'clock', 'cat', 'donut values="5,3,2,1"', 'vinyl', 'moon', 'gauge value="68"', 'radar values="4,3,5,2,4,5"', 'ghost', 'compass heading="40"', 'eye', 'lava'])],
+  components: ['110 components', 'Plain HTML tags for any framework', grid(['globe', 'clock', 'cat', 'donut values="5,3,2,1"', 'vinyl', 'moon', 'gauge value="68"', 'radar values="4,3,5,2,4,5"', 'ghost', 'compass heading="40"', 'eye', 'lava'])],
   studio: ['The studio', 'Drag pieces onto a board, then save it', grid(['snowglobe', 'rocket value="60"', 'plant', 'solid class="held"', 'orbit', 'dice', 'area style="grid-column:span 4" values="12,18,14,26,31,28,40,38,52,61,58,74,70,92"', 'globe', 'cat'])],
   photos: ['Dither a photo', 'Drop in a file and turn it into dots', strips([['atkinson', 'square', 4, '#0b0e2a,#c9ceff'], ['blue', 'dot', 6, '#ffe9dc,#a3222b'], ['bayer4', 'square', 5, '#ffb347,#101430'], ['bayer2', 'dot', 8, '#0e3b34,#8fd3b6']].map(([a, m, c, inks]) => `<i style="width:100%;background:${inks.split(',')[0]}"></i><dither-lab style="top:120px;width:510px;height:510px" source="jellyfish" algorithm="${a}" shape="${m}" cell="${c}" colors="${inks}"></dither-lab>`)), true],
   docs: ['Docs', 'Install it, colour it, use it in React', `<div id="art"><pre>import 'dheet/ui/moon'\n\n&lt;dither-moon&gt;\n&lt;/dither-moon&gt;</pre><dither-moon style="position:absolute;right:60px;top:150px;width:420px;height:420px"></dither-moon></div>`],

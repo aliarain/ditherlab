@@ -3,12 +3,12 @@ import Footer from '../../parts/footer.jsx'
 import { share } from '../../lib/share.js'
 import './components.css'
 
-export const metadata = { title: 'Components', description: 'Dithered web components for plain HTML and any framework.', ...share('components', '100 components drawn in dots: a globe, clock, cat, charts and more') }
+export const metadata = { title: 'Components', description: 'Dithered web components for plain HTML and any framework.', ...share('components', '110 components drawn in dots: a globe, clock, cat, charts and more') }
 export default function Page() {
   return <>
     <header>
       <h1><dither-text text="Components" /></h1>
-      <p><span id="total">100</span> components that draw themselves in ink. Click a name to try its settings and copy the code. They work in plain HTML and any framework.</p>
+      <p><span id="total">110</span> components that draw themselves in ink. Click a name to try its settings and copy the code. They work in plain HTML and any framework.</p>
       <p><a href="/studio">Build something in the studio</a>, or <a href="/photos">dither a photo or video</a>.</p>
     </header>
     <nav aria-label="Sections" />

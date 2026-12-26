@@ -8,7 +8,7 @@ export default {
     k.sky(['#fff5e6', '#ffe6c9', '#ffd7ae'], HIGH)
     k.glow(120, 40, 60, '#fff6d6')
     // The lit rock face with the carved front
-    k.daub([[62, 20], [84, 14], [120, 18], [160, 12], [182, 20], [182, 88], [62, 88]], RED, (x, y) => .66 + k.wave(y * .5 + k.wave(x * .1) * 2) * .3, { size: 1, turn: (x, y) => k.wave(x * .08 + y * .1) * .4, long: 4 })
+    k.daub([[62, 20], [84, 14], [120, 18], [160, 12], [192, 20], [192, 90], [50, 90], [50, 20]], RED, (x, y) => .66 + k.wave(y * .5 + k.wave(x * .1) * 2) * .3, { size: 1, turn: (x, y) => k.wave(x * .08 + y * .1) * .4, long: 4 })
     k.daub([[88, 30], [152, 30], [152, 88], [88, 88]], RED, () => .84, { size: .7 })
     const col = (x, y, h, w = 3.2) => { k.column(x, y, w, h, RED.slice(1)); k.rect(x - .7, y - h - 1.4, w + 1.4, 1.4, RED[4]) }
     k.rect(100, 63, 40, 24, RED[1]); k.rect(114, 66, 12, 21, '#3a1a20'); k.rect(103, 70, 5, 13, RED[0]); k.rect(132, 70, 5, 13, RED[0])
@@ -24,9 +24,13 @@ export default {
     if (k.night) for (let i = 0; i < 70; i++) k.lamp(r(76, 164), 92 + r() ** .6 * 7, .8, 1, SAND[4], 1) // paper lanterns, as on the night walks there
     // Dark canyon walls on both sides
     const left = [[0, 0], [70, 0], [74, 12], [64, 26], [70, 42], [60, 58], [66, 72], [52, 86], [58, HIGH], [0, HIGH]], right = [[WIDE, 0], [172, 0], [166, 14], [176, 28], [168, 46], [180, 60], [172, 76], [188, 90], [184, HIGH], [WIDE, HIGH]]
+    // Broken rock, not a ruler: more corners, each knocked a little sideways, and its shadow on the lit face
+    const rough = pts => pts.flatMap(([a, b], i) => { const [c, d] = pts[(i + 1) % pts.length]; return b === d || a === c ? [[a, b]] : Array.from({ length: 12 }, (_, j) => { const u = j / 12, v = u * u * (3 - 2 * u), y = b + (d - b) * u; return [a + (c - a) * v * .7 + (c - a) * u * .3 + (y > 1 && y < 99 ? k.wave(y * 1.1, a) * 1.3 + k.wave(y * 3.7, c) * .6 : 0), y] }) })
+    for (const [pts, d] of [[left, 1], [right, -1]]) for (let i = 5; i > 0; i--) { k.g.globalAlpha = .12; k.fill(rough(pts).map(([x, y]) => [x > 1 && x < WIDE - 1 ? x + d * i * 1.7 : x, y]), '#2a1020') }
+    k.g.globalAlpha = 1
     const strata = (x, y) => k.wave(y * .35 + k.wave(x * .07) * 2.4) * .3
-    k.daub(left, [...DARK, RED[1], RED[2]], (x, y) => .2 + x / 70 * .5 + strata(x, y), { size: 1.2, turn: (x, y) => .5 + k.wave(x * .1 + y * .06) * .4, long: 4 })
-    k.daub(right, [...DARK, RED[1], RED[2]], (x, y) => .2 + (WIDE - x) / 70 * .4 + strata(x, y), { size: 1.2, turn: (x, y) => -.5 + k.wave(x * .1 + y * .06) * .4, long: 4 })
+    k.daub(rough(left), [...DARK, RED[1], RED[2]], (x, y) => .2 + x / 70 * .5 + strata(x, y), { size: 1.2, turn: (x, y) => .5 + k.wave(x * .1 + y * .06) * .4, long: 4 })
+    k.daub(rough(right), [...DARK, RED[1], RED[2]], (x, y) => .2 + (WIDE - x) / 70 * .4 + strata(x, y), { size: 1.2, turn: (x, y) => -.5 + k.wave(x * .1 + y * .06) * .4, long: 4 })
     for (const [x, y, w] of [[64, 97, 9], [178, 98, 10], [50, 100, 13]]) k.bush(x, y, w, ['#3c4f33', '#5d7345', '#8a9a5e'])
   },
   live(k, t) {

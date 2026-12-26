@@ -1,4 +1,4 @@
-// The twenty places: [name, where it is, what you see move]
+// The thirty places: [name, where it is, what you see move]
 export const PLACES = {
   quaid: ['Mazar-e-Quaid', 'Karachi, Pakistan', 'The white marble tomb of Muhammad Ali Jinnah, founder of Pakistan. The flag waves and the fountains run.'],
   coast: ['Italian coast', 'Italy', 'A villa above a quiet bay. A sailboat drifts past the lighthouse.'],
@@ -19,6 +19,16 @@ export const PLACES = {
   alps: ['Alpine lake', 'The Alps', 'High peaks reflected in a cold lake.'],
   savanna: ['Savanna', 'East Africa', 'Wide grassland under acacia trees.'],
   newyork: ['New York', 'United States', 'The skyline from across the water. The windows come on at night.'],
+  lahore: ['Lahore', 'Pakistan', 'The Badshahi Mosque in red sandstone and white marble. Kites fly over the city.'],
+  hunza: ['Hunza', 'Pakistan', 'The Passu Cones above a turquoise lake in autumn. The rope bridge sways.'],
+  london: ['London', 'United Kingdom', 'The clock tower and the Thames. Red buses cross the bridge and the wheel turns.'],
+  goldengate: ['Golden Gate', 'San Francisco, United States', 'The red bridge over the bay. Fog pours under the deck.'],
+  sydney: ['Sydney', 'Australia', 'The Opera House and the Harbour Bridge. Ferries come and go.'],
+  rio: ['Rio de Janeiro', 'Brazil', 'Sugarloaf and Corcovado around the bay. Cable cars go up and down.'],
+  dubai: ['Dubai', 'United Arab Emirates', 'The tallest tower in the world behind the dunes. A camel train passes.'],
+  hongkong: ['Hong Kong', 'China', 'Towers and neon along the harbour. A junk sails by with red sails.'],
+  cappadocia: ['Cappadocia', 'Türkiye', 'Hot-air balloons drift over the fairy chimneys.'],
+  reef: ['Coral reef', 'Under the sea', 'A turtle swims through the light, above the coral.'],
   mars: ['Mars', '225 million km away', 'A small base on red ground.'],
 }
 export const NAMES = Object.fromEntries(Object.entries(PLACES).map(([k, [name]]) => [k, name]))

@@ -100,6 +100,16 @@ export class DitherMaze extends DitherElement {}
 export class DitherSkyline extends DitherElement {}
 export class DitherLike extends DitherElement { checked: boolean }
 export class DitherFlap extends DitherElement {}
+export class DitherCode extends DitherElement { value: string }
+export class DitherRange extends DitherElement { /** Both ends, low then high. */ value: [number, number] }
+export class DitherCopy extends DitherElement {}
+export class DitherFlow extends DitherElement {}
+export class DitherBubbles extends DitherElement {}
+export class DitherBreathe extends DitherElement {}
+export class DitherJelly extends DitherElement {}
+export class DitherBlocks extends DitherElement {}
+export class DitherWheel extends DitherElement { /** Leave the position out for a random one. */ spin(position?: number): void }
+export class DitherBeat extends DitherElement { /** Four rows of x and dot, with | between them. */ pattern: string; play(): void; stop(): void }
 export class DitherMirror extends DitherElement { /** Asks for the camera. */ start(): Promise<void>; stop(): void; /** The picture right now, as a PNG. */ snapshot(): Promise<Blob | null> }
 export class DitherPiano extends DitherElement { /** 0 is the lowest C. */ play(note: number): void }
 export class DitherDragon extends DitherElement {}
@@ -213,6 +223,16 @@ declare global {
     'dither-like': DitherLike
     'dither-flap': DitherFlap
     'dither-mirror': DitherMirror
+    'dither-code': DitherCode
+    'dither-range': DitherRange
+    'dither-copy': DitherCopy
+    'dither-flow': DitherFlow
+    'dither-bubbles': DitherBubbles
+    'dither-breathe': DitherBreathe
+    'dither-jelly': DitherJelly
+    'dither-blocks': DitherBlocks
+    'dither-wheel': DitherWheel
+    'dither-beat': DitherBeat
     'dither-piano': DitherPiano
     'dither-dragon': DitherDragon
     'dither-compare': DitherCompare
