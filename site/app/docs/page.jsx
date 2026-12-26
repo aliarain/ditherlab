@@ -31,7 +31,7 @@ export default async function Page() {
         <p>Load only the parts you use. A button is about 3 KB, minified and gzipped.</p>
         <pre>{`import 'dheet/ui/button'\nimport { toast } from 'dheet/ui/toast'`}</pre>
         <pre>{`<dither-button type="submit">Save changes</dither-button>`}</pre>
-        <p><code>{`import 'dheet/ui'`}</code> loads all 94.</p>
+        <p><code>{`import 'dheet/ui'`}</code> loads all 100.</p>
 
         <h2 id="plain">Without a build step</h2>
         <p>Add one script. It looks at the page and loads only the tags it finds.</p>

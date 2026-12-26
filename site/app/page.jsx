@@ -10,7 +10,7 @@ import { ALI, REPO, SITE } from '../lib/places.js'
 // Tells search engines and AI tools what this is, who made it and where the code lives
 const ABOUT = {
   '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'dheet', url: SITE, codeRepository: REPO, image: SITE + '/share/home.jpg',
-  description: 'A dither engine and 94 web components that draw interfaces in dots. 20 animated landscapes and 24 shaders. No dependencies.',
+  description: 'A dither engine and 100 web components that draw interfaces in dots. 20 animated landscapes and 24 shaders. No dependencies.',
   programmingLanguage: 'JavaScript', runtimePlatform: 'Web browser', license: 'https://opensource.org/license/mit', isAccessibleForFree: true,
   author: { '@type': 'Person', name: 'Ali Arain', url: ALI },
 }
@@ -41,7 +41,7 @@ export default function Page() {
           <h2>The everyday parts too</h2>
           <pre>{`import 'dheet/ui/scene'\n\n<dither-scene kind="kyoto"></dither-scene>`}</pre>
           <p>Plain HTML tags that work in any framework. No dependencies, and you load only the parts you use.</p>
-          <a className="go" href="/components">Browse all 94</a>
+          <a className="go" href="/components">Browse all 100</a>
         </div>
         <div className="show">
           <dither-area class="wide" values="12,18,14,26,31,28,40,38,52,61,58,74" label="A rising chart" />

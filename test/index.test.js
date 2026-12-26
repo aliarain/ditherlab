@@ -62,7 +62,7 @@ test('llms.txt and index.d.ts name every option, algorithm, shape, scene and pre
 test('every component is documented, typed and shown in the gallery', () => {
   const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
   const tags = new Set(components.flatMap(f => read(`src/ui/${f}`).match(/(?<=(register|define)\(')dither-[a-z]+(?=')/g) ?? []))
-  assert.equal(tags.size, 94)
+  assert.equal(tags.size, 100)
   const index = read('src/ui/index.js')
   for (const tag of tags) assert.match(index, new RegExp(`/${tag.slice(7)}\\.js`), `index.js is missing ${tag}`)
   for (const file of ['README.md', 'llms.txt', 'site/lib/catalog.js', 'src/ui/index.d.ts']) {

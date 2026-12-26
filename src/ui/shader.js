@@ -125,9 +125,9 @@ export class DitherShader extends DitherElement {
   }
   clock = 4
   describe() { return ['img', `Moving background: ${this.getAttribute('kind') ?? 'silk'}`] }
-  mounted() { this.changed('kind') }
-  async changed(name) {
-    if (name !== 'kind') return
+  /** The art is a separate file. paint() asks for it, so a page only loads the ones people scroll to. */
+  changed(name) { if (name === 'kind') this.ask = null }
+  async #load() {
     const ask = this.ask = {}, kind = this.getAttribute('kind') ?? 'silk'
     try {
       const art = await DitherShader.load(kind)
@@ -142,6 +142,7 @@ export class DitherShader extends DitherElement {
     this.dispatchEvent(new CustomEvent('error', { detail: error }))
   }
   paint() {
+    if (!this.ask) this.#load()
     const { canvas, g, art } = this, dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr)
     if (!W || !H || !art) return
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }

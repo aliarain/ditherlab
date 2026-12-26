@@ -2,7 +2,7 @@
 
 # dheet
 
-A dither engine and 94 web components. Turn images, video, webcam and shaders into ink. No dependencies, no build step.
+A dither engine and 100 web components. Turn images, video, webcam and shaders into ink. No dependencies, no build step.
 
 **[Website](https://dheet.aliarain.com)** · **[Docs](https://dheet.aliarain.com/docs)** · **[Studio](https://dheet.aliarain.com/studio)** · **[For AI agents](llms.txt)**
 
@@ -10,7 +10,7 @@ A dither engine and 94 web components. Turn images, video, webcam and shaders in
 
 ## What you can make
 
-<a href="https://dheet.aliarain.com/components"><img src="site/public/share/components.jpg" width="49%" alt="94 components drawn in dots: a globe, clock, cat, charts and more"></a>
+<a href="https://dheet.aliarain.com/components"><img src="site/public/share/components.jpg" width="49%" alt="100 components drawn in dots: a globe, clock, cat, charts and more"></a>
 <a href="https://dheet.aliarain.com/studio"><img src="site/public/share/studio.jpg" width="49%" alt="The studio: pieces drawn in dots on a board"></a>
 <a href="https://dheet.aliarain.com/scenery/quaid"><img src="site/public/share/scenery-quaid.jpg" width="49%" alt="Mazar-e-Quaid in Karachi at night, drawn in dots"></a>
 <a href="https://dheet.aliarain.com/scenery/kyoto"><img src="site/public/share/scenery-kyoto.jpg" width="49%" alt="Kyoto at night, drawn in dots"></a>
@@ -82,6 +82,7 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-slider` | `min`, `max`, `step`, `value`, `name`, `label` | Range input. Property: `value` |
 | `dither-drop` | `accept`, `multiple`, `name`, `label` | File drop area. Property: `files` |
 | `dither-tabs` | `options`, `value`, `name`, `label`, `disabled` | Pick one of a few. Property: `value`. Event: `change` |
+| `dither-like` | `checked`, `name`, `value`, `label`, `disabled` | Heart that fills and throws sparks. Property: `checked`. Set its colour with `--like` |
 | `dither-knob` | same as `dither-slider` | Dial |
 | `dither-rating` | same as `dither-slider`, `max` is the number of stars | Stars |
 | `dither-pad` | `x`, `y` from 0 to 1 | Two values at once. Event: `input` |
@@ -97,6 +98,7 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-rocket` | `value`, `max` | Progress as a launch |
 | `dither-bars`, `dither-area`, `dither-donut`, `dither-radar` | `values`, `labels`, `max` | Charts with hover values |
 | `dither-heat` | `values` | Calendar heatmap, seven values a column |
+| `dither-skyline` | `values` | A year as a 3D city, one tower a day. Takes the same values as `dither-heat` |
 | `dither-gauge` | `value`, `max` | Dial |
 | `dither-scatter` | `points`: `x,y; x,y` | Scatter plot |
 | `dither-stream` | `series`: `3,4,5; 2,2,6`, `labels` | Stacked areas |
@@ -131,15 +133,19 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-vinyl` | `playing` | Record player |
 | `dither-eye` | `closed` | Eye that follows the pointer |
 | `dither-cat` | `asleep` | Cat that wakes and watches the pointer |
+| `dither-dragon` | | Long dragon that chases the pointer |
+| `dither-mirror` | `contrast`, `invert` | The visitor's camera, live in ink. Starts when they press its button. Needs https. Methods: `start()`, `stop()`, `snapshot()` gives a PNG blob. Events: `start`, `error` |
 | `dither-ghost` | | Shy ghost for empty pages |
 | `dither-snowglobe` | | Shake it. Method: `shake()` |
 | `dither-maze` | `seed` | Maze that solves itself |
 | `dither-lava` | | Lava lamp |
 | `dither-flock` | `birds` | Flocking birds |
 | `dither-fireworks` | `auto` | Fireworks on click. Method: `burst(x, y)` |
+| `dither-piano` | `octaves` 1 to 5, `muted` | Piano with sound. Play with the pointer or keys A to K. Method: `play(note)`, 0 is the lowest C. Event: `note`, a MIDI number |
 | `dither-snake` | | Snake. Plays itself until someone takes over. Event: `score` |
 | `dither-dice`, `dither-coin` | `value` | Click to roll or flip. Methods: `roll()`, `flip()`. Events: `roll`, `flip` |
 | `dither-text` | `text` | Large text. A new value dissolves in |
+| `dither-flap` | `text`, `\|` starts a new line | Split-flap board. New text flips into place |
 | `dither-marquee` | `text`, `speed` | Travelling text |
 | `dither-stamp` | `text` | Round seal with text on the rim |
 | `dither-pattern` | `kind`: waves, rings, contour, moire, weave, plasma | Moving background |

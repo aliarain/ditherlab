@@ -91,9 +91,9 @@ export class DitherScene extends DitherElement {
   static places = Object.keys(PLACES)
   grown = 0
   describe() { return ['img', this.getAttribute('src') ? 'Landscape' : `Landscape: ${this.getAttribute('kind') ?? 'coast'}`] }
-  mounted() { this.changed('kind') }
-  async changed(name) {
-    if (name !== 'kind' && name !== 'src') return
+  /** The art is a separate file. paint() asks for it, so a page only loads the ones people scroll to. */
+  changed(name) { if (name === 'kind' || name === 'src') this.ask = null }
+  async #load() {
     const ask = this.ask = {}, src = this.getAttribute('src'), kind = this.getAttribute('kind') ?? 'coast'
     let place, art
     try {
@@ -138,6 +138,7 @@ export class DitherScene extends DitherElement {
     this.tex = null
   }
   paint() {
+    if (!this.ask) this.#load()
     const { canvas, g } = this, dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr)
     if (!W || !H || !this.ready) return
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }

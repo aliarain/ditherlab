@@ -22,3 +22,4 @@
 @media (max-width: 760px) { #make { grid-template-columns: minmax(0, 1fr); } }
 #hero .go { gap: 10px; font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; } #hero button.go { min-width: 11.8em; }
 #hero .go svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chip dither-select:not(:defined) { min-height: 64px; }

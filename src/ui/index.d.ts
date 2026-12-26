@@ -97,6 +97,12 @@ export class DitherSonar extends DitherElement {}
 export class DitherGhost extends DitherElement {}
 export class DitherSnowglobe extends DitherElement { shake(): void }
 export class DitherMaze extends DitherElement {}
+export class DitherSkyline extends DitherElement {}
+export class DitherLike extends DitherElement { checked: boolean }
+export class DitherFlap extends DitherElement {}
+export class DitherMirror extends DitherElement { /** Asks for the camera. */ start(): Promise<void>; stop(): void; /** The picture right now, as a PNG. */ snapshot(): Promise<Blob | null> }
+export class DitherPiano extends DitherElement { /** 0 is the lowest C. */ play(note: number): void }
+export class DitherDragon extends DitherElement {}
 export class DitherCompare extends HTMLElement {}
 
 /** Fraction of the lunar cycle for a time in milliseconds. 0 = new, .5 = full. */
@@ -203,6 +209,12 @@ declare global {
     'dither-ghost': DitherGhost
     'dither-snowglobe': DitherSnowglobe
     'dither-maze': DitherMaze
+    'dither-skyline': DitherSkyline
+    'dither-like': DitherLike
+    'dither-flap': DitherFlap
+    'dither-mirror': DitherMirror
+    'dither-piano': DitherPiano
+    'dither-dragon': DitherDragon
     'dither-compare': DitherCompare
   }
 }

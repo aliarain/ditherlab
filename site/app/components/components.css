@@ -18,7 +18,7 @@ figure[hidden], section[hidden] { display: none; }
 .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .stack { display: grid; gap: 10px; width: 100%; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
-:is(dither-bars, dither-area, dither-heat, dither-slider, dither-progress, dither-steps, dither-sky, dither-terrain, dither-map, dither-city, dither-life, dither-fire, dither-ink, dither-drop, dither-frame, dither-reveal, dither-scratch, dither-compare, dither-divider, dither-candles, dither-stream, dither-scatter, dither-tree, dither-funnel, dither-waveform, dither-flock, dither-snake, dither-aquarium, dither-fireworks, dither-field, dither-timeline, dither-spectrum, dither-maze, dither-marquee, dither-pattern, dither-photo) { width: 100%; }
+:is(dither-bars, dither-area, dither-heat, dither-slider, dither-progress, dither-steps, dither-sky, dither-terrain, dither-map, dither-city, dither-life, dither-fire, dither-ink, dither-drop, dither-frame, dither-reveal, dither-scratch, dither-compare, dither-divider, dither-candles, dither-stream, dither-scatter, dither-tree, dither-funnel, dither-waveform, dither-flock, dither-snake, dither-aquarium, dither-fireworks, dither-field, dither-timeline, dither-spectrum, dither-maze, dither-marquee, dither-pattern, dither-photo, dither-skyline, dither-mirror, dither-piano, dither-dragon) { width: 100%; }
 figcaption button { all: unset; cursor: pointer; padding: 4px 0; border-bottom: 1px solid color-mix(in oklab, currentColor 35%, transparent); }
 figcaption button:hover { border-color: currentColor; }
 figcaption button:focus-visible { outline: 2px solid; outline-offset: 3px; }
@@ -42,3 +42,4 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflo
 @media (max-width: 760px) { dialog[open] { grid-template: minmax(0, 46dvh) minmax(0, 1fr) / minmax(0, 1fr); } #side { border: 0; border-top: 1px solid color-mix(in oklab, var(--ink) 25%, var(--paper)); } nav input { margin: 0; order: -1; } }
 @media (max-width: 480px) { .wall { gap: 40px 20px; } figure[data-w="4"] { grid-column: span 12; } .tiles { grid-template-columns: 1fr 1fr; } }
 .draw { position: relative; width: 100%; border: 1px solid; } .draw dither-ink { width: 100%; } .draw span { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity .2s; } .draw:hover span { opacity: 0; }
+main:empty { min-height: 100vh; }

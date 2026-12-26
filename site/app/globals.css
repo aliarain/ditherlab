@@ -37,3 +37,6 @@ footer.site .top .by { font-size: 20px; color: var(--fg); }
 #agent .main { background: var(--fg); color: var(--bg); } #agent .main:hover { background: var(--deep); } #agent .open { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 #agent .two { grid-template-columns: 1fr 1fr; }
 @media (max-width: 480px) { .topbar :is(.ai, .by) span { display: none; } }
+
+/* Hold the space that components fill once their code arrives, so the page does not jump */
+dither-text:not(:defined) { display: inline-block; white-space: pre; } dither-text:not(:defined)::before { content: attr(text); visibility: hidden; }

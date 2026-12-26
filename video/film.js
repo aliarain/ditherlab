@@ -198,7 +198,7 @@ function words(b) {
   say('Make a planet.', b, 7.9, 9.7, { ...left, y: 590, size: 88, shade: .8 })
   say('Make a cat.', b, 10.6, 11.85, { ...left, y: 590, size: 100 })
   say('Make a chart.', b, 12.3, 13.05, { ...left, y: 300, size: 118 })
-  if (b >= 14.2 && b < 16.8) { say(String(Math.round(94 * out((b - 14.2) / 1.1))), b, 14.2, 16.4, { y: 640, size: 470, pace: 0, shade: .9 }); say('components', b, 14.5, 16.4, { y: 830, size: 118, shade: .9 }) }
+  if (b >= 14.2 && b < 16.8) { say(String(Math.round(100 * out((b - 14.2) / 1.1))), b, 14.2, 16.4, { y: 640, size: 470, pace: 0, shade: .9 }); say('components', b, 14.5, 16.4, { y: 830, size: 118, shade: .9 }) }
   say('24 shaders', b, 18.9, 20.7, { y: 625, size: 250, shade: .75 })
   PLACES.slice(0, 4).forEach(([, name], i) => say(name, b, [21.5, 22.7, 23.45, 24.4][i], [22.35, 23.1, 23.85, 25.05][i], { ...left, y: H - 110, size: 130, color: NIGHT, pace: .015 }))
   if (b >= 26.35 && b < 28) {

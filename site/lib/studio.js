@@ -9,9 +9,9 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const desk = $('#desk'), board = $('#board'), side = $('#side'), frame = $('#frame'), list = $('#list')
 
 /* Everything that can go on the board. How a piece grows: `font` pieces scale their text, `width` pieces find their own height, `box` pieces fill any size. */
-const FONT = 'button hold badge menu tooltip radio pages tabs stepper spark countdown text'.split(' ')
+const FONT = 'button hold badge menu tooltip radio pages tabs stepper spark countdown text flap'.split(' ')
 const WIDTH = 'field select date accordion calendar frame scratch heat map marquee'.split(' ')
-const SKIP = 'dialog toast reveal photo compare scene shader'.split(' ') // need a page around them, or a photo of their own
+const SKIP = 'dialog toast reveal photo compare scene shader mirror'.split(' ') // need a page around them, or a photo of their own
 const engine = { algorithm: ALGORITHMS, shape: SHAPES.filter(s => s !== 'number' && s !== 'glyph'), cell: [1, 30, .5], contrast: [.2, 3, .05], brightness: [-.5, .5, .01], invert: true }
 const lab = attrs => `<dither-lab ${attrs} algorithm="bayer4" shape="square" cell="4" contrast="1" brightness="0" hover=".35" ripple=".6"></dither-lab>`
 const parts = new Map()
@@ -498,9 +498,18 @@ choose(null)
 commit()
 globalThis.studio = { get design() { return design }, html, photograph } // for tests and tinkering in the console
 
-// Small live previews. Text pieces are shrunk, the rest are drawn at the small size so their cells stay crisp.
-for (const { p, art } of tiles) {
-  if (p.html.startsWith('<dither-lab')) continue
+// Small live previews, made when their tile comes near the screen
+const previews = new IntersectionObserver(list => {
+  for (const { isIntersecting, target } of list) {
+    if (!isIntersecting) continue
+    previews.unobserve(target)
+    const { p, art } = tiles.find(x => x.t === target)
+    if (p.html.startsWith('<dither-lab')) worlds = worlds.then(() => world(p, art)).catch(console.error)
+    else preview(p, art)
+  }
+}, { scrollMargin: '300px' })
+/** Text pieces are shrunk, the rest are drawn at the small size so their cells stay crisp. */
+function preview(p, art) {
   art.innerHTML = p.html
   const el = art.firstElementChild
   if (p.grow === 'box') { el.style.cssText = `width:${p.keep ? 68 : 100}px;height:68px`; el.setAttribute('cell', 1); el.removeAttribute('labels') }
@@ -510,18 +519,17 @@ for (const { p, art } of tiles) {
     el.style.cssText += `;position:absolute;left:50%;top:50%;max-width:none;transform:translate(-50%,-50%) scale(${k})`
   }
 }
-// One spare canvas draws every world, so the shelf uses a single WebGL context
-{
-  const c = make('canvas')
-  c.style.cssText = 'position:fixed;left:0;top:0;width:104px;height:72px;visibility:hidden;pointer-events:none'
-  document.body.append(c)
-  const thumb = dither(c, { ...defaults, paused: true })
-  for (const { p, art } of tiles) {
-    if (!p.html.startsWith('<dither-lab')) continue
-    thumb.set({ source: p.name, algorithm: 'bayer4', cell: 1.5, colors: ['#ffffff', '#2a35c9'] })
-    await thumb.ready
-    art.append(make('img', { alt: '', src: URL.createObjectURL(await thumb.snapshot()) }))
+// One spare canvas draws every world in turn, so the shelf uses a single WebGL context
+let worlds = Promise.resolve(), thumb
+async function world(p, art) {
+  if (!thumb) {
+    const c = make('canvas')
+    c.style.cssText = 'position:fixed;left:0;top:0;width:104px;height:72px;visibility:hidden;pointer-events:none'
+    document.body.append(c)
+    thumb = dither(c, { ...defaults, paused: true })
   }
-  thumb.destroy()
-  c.remove()
+  thumb.set({ source: p.name, algorithm: 'bayer4', cell: 1.5, colors: ['#ffffff', '#2a35c9'] })
+  await thumb.ready
+  art.append(make('img', { alt: '', src: URL.createObjectURL(await thumb.snapshot()) }))
 }
+for (const { t } of tiles) previews.observe(t)

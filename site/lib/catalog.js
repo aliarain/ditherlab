@@ -37,6 +37,7 @@ export const sections = [
     [4, '<dither-hold seconds="1">Hold to delete</dither-hold>', 'Fires confirm once it has been held down. For actions that cannot be undone.', { seconds: [.5, 4, .5], disabled: true }, AS],
     [4, '<dither-swipe>Slide to pay</dither-swipe>', 'Drag it all the way to confirm. Let go early and it springs back.', { value: [0, 100, 1], disabled: true }, 'width:min(100%,360px);height:64px'],
     [4, '<dither-tabs options="Day,Week,Month" label="Range"></dither-tabs>', 'Pick one of a few. The ink slides across.', { options: '', disabled: true }, AS],
+    [3, '<dither-like label="Like" checked></dither-like>', 'The heart fills, beats once and throws sparks.', { checked: true, disabled: true }, 'width:160px;height:160px'],
     [3, '<dither-switch label="Notifications" checked></dither-switch>', 'The thumb breaks into grains, crosses and settles.', { checked: true, disabled: true }, 'width:128px;height:64px'],
     [3, '<dither-check label="Accept" checked></dither-check>', 'Ink spreads from the centre and leaves a tick.', { checked: true, disabled: true }, 'width:72px;height:72px'],
     [6, '<dither-rating label="Rating" value="4" max="5"></dither-rating>', 'Stars that turn as they fill.', { value: [0, 5, 1], max: [3, 10, 1] }, 'height:72px'],
@@ -72,6 +73,7 @@ export const sections = [
     [4, '<dither-radar values="8,6,9,4,7,5" labels="Speed,Range,Grip,Cost,Comfort,Noise" max="10"></dither-radar>', 'Several qualities at once.', { values: '', labels: '', max: [1, 20, 1] }, SQ],
     [4, '<dither-gauge value="64" label="Battery 64%"></dither-gauge>', 'One value on a dial.', { value: pct }, SQ],
     [12, '<dither-waveform seed="Night drive" progress="38"></dither-waveform>', 'Click to seek. Give it real values, or a seed for a stand-in.', { seed: '', progress: pct }, 'width:100%;height:160px'],
+    [12, `<dither-skyline values="${year}"></dither-skyline>`, 'A year as a city, one tower a day. The busiest day takes the accent.', { values: '' }, 'width:min(100%,900px)'],
     [12, `<dither-heat values="${year}"></dither-heat>`, 'A year in days, seven to a column.', { values: '' }, 'width:100%'],
   ] },
   { title: 'Scenery', paper: '#ffffff', ink: '#2a35c9', accent: '#ff6b3d', items: [
@@ -95,6 +97,7 @@ export const sections = [
     [12, '<dither-terrain></dither-terrain>', 'Mountain ranges sliding past.', {}, WIDE],
   ] },
   { title: 'Characters', paper: '#f4d9ff', ink: '#4b1670', accent: '#e23a2e', items: [
+    [12, '<dither-dragon></dither-dragon>', 'Chases your pointer. Left alone, it follows its pearl.', {}, 'width:100%;height:min(60vh,460px)'],
     [4, '<dither-cat></dither-cat>', 'Naps until your pointer comes near, then watches it.', { asleep: true }, SQ],
     [4, '<dither-ghost></dither-ghost>', 'Shy. Covers its eyes when you get close. Good for empty pages.', {}, 'width:300px;height:366px'],
     [4, '<dither-eye></dither-eye>', 'Follows the pointer and blinks. Close it over a password field.', { closed: true }, SQ],
@@ -107,6 +110,8 @@ export const sections = [
     [6, '<dither-solid kind="knot"></dither-solid>', 'Shapes turning in space. Drag to spin.', { kind: ['torus', 'cube', 'knot', 'drop'] }, SQ, `<div class="row">${['torus', 'cube', 'knot', 'drop'].map(k => `<dither-solid kind="${k}" style="width:124px"></dither-solid>`).join('')}</div>`],
   ] },
   { title: 'Playthings', paper: '#160b08', ink: '#ffb27a', accent: '#ff4d2e', items: [
+    [6, '<dither-mirror></dither-mirror>', 'Your camera, live in ink. The picture never leaves the page.', { contrast: [.5, 3, .05], invert: true }, 'width:min(100%,640px)'],
+    [6, '<dither-piano></dither-piano>', 'Play it with your pointer, or with A to K on your keyboard.', { octaves: [1, 5, 1], muted: true }, WIDE],
     [6, '<dither-fireworks auto></dither-fireworks>', 'Click for a burst, or call burst() when something goes right.', { auto: true }, WIDE],
     [6, '<dither-flock birds="90"></dither-flock>', 'Birds that fly together. Your pointer is a hawk.', { birds: [10, 200, 5] }, WIDE],
     [6, '<dither-snake></dither-snake>', 'Plays itself. Click it and press an arrow key to take over.', {}, WIDE],
@@ -120,6 +125,7 @@ export const sections = [
   ] },
   { title: 'Surfaces', paper: '#fffbe8', ink: '#7a4a00', accent: '#1c7c74', items: [
     [12, '<dither-marquee text="Ink on paper, one cell at a time. " speed="60" style="font-size:72px;font-weight:700"></dither-marquee>', 'Text that travels. It stops under your pointer.', { text: '', speed: [0, 300, 5] }, 'width:100%;font-size:96px;font-weight:700'],
+    [12, '<dither-flap text="KHI ON TIME |HND BOARDING|CDG DELAYED"></dither-flap>', 'An airport board. New text flips into place. Use | for a new line.', { text: '' }, 'font-size:clamp(24px,5vw,60px)', '<dither-flap text="KHI ON TIME |HND BOARDING|CDG DELAYED" style="font-size:clamp(24px,8.4vw,64px)"></dither-flap>'],
     [6, '<dither-text class="count" text="1,284"></dither-text>', 'Large text. A new value dissolves into place.', { text: '' }, 'font-size:clamp(56px,9vw,120px);font-weight:700'],
     [3, '<dither-stamp text="Printed in ink, "></dither-stamp>', 'A round seal with your words on the rim.', { text: '' }, SQ],
     [3, '<dither-photo src="PHOTO" contrast="1.15" alt="A lit sphere on a table"></dither-photo>', 'A dithered photo without WebGL, so a page can hold hundreds.', { contrast: [.5, 3, .05], invert: true }, 'width:100%'],
