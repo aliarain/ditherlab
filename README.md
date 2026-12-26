@@ -6,7 +6,7 @@ A dither engine and 110 web components. Turn images, video, webcam and shaders i
 
 **[Website](https://dheet.aliarain.com)** · **[Docs](https://dheet.aliarain.com/docs)** · **[Studio](https://dheet.aliarain.com/studio)** · **[For AI agents](llms.txt)**
 
-<img src="video/dheet.gif" width="100%" alt="Shaders and places drawn in dots, one turning into the next: truck art, an eclipse, cubes, Kyoto, Paris, Giza and Mazar-e-Quaid by day and night">
+<img src="video/dheet.gif" width="100%" alt="Shaders and places drawn in dots, one turning into the next: truck art, an eclipse, kites, Kyoto, Paris, Giza and Mazar-e-Quaid by day and night">
 
 ## What you can make
 
