@@ -26,12 +26,12 @@ export default async function Page() {
         <p className="lead">dheet is a set of HTML tags. Load a tag, put it on the page, and give it a size and a colour in CSS.</p>
 
         <h2 id="start">Start</h2>
-        <p>dheet is not on npm yet. Install it from GitHub:</p>
-        <pre>npm install github:aliarain/ditherlab</pre>
+        <p>Install it from npm:</p>
+        <pre>npm install dheet</pre>
         <p>Load only the parts you use. A button is about 3 KB, minified and gzipped.</p>
         <pre>{`import 'dheet/ui/button'\nimport { toast } from 'dheet/ui/toast'`}</pre>
         <pre>{`<dither-button type="submit">Save changes</dither-button>`}</pre>
-        <p><code>{`import 'dheet/ui'`}</code> loads all 100.</p>
+        <p><code>{`import 'dheet/ui'`}</code> loads all 110.</p>
 
         <h2 id="plain">Without a build step</h2>
         <p>Add one script. It looks at the page and loads only the tags it finds.</p>

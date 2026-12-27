@@ -23,7 +23,7 @@ export const sections = [
     [4, '<dither-stepper label="Guests" value="2" min="1" max="12"></dither-stepper>', 'A number with minus and plus. You can type in it too.', { value: [1, 12, 1], disabled: true }, AS],
     [4, '<dither-radio label="Delivery" options="Standard,Express,Pick up"></dither-radio>', 'The chosen one fills with a drop of ink.', { options: '', disabled: true }, AS],
     [4, '<dither-code length="6" label="Code from your phone"></dither-code>', 'Boxes for a one-time code. Paste works, and phones offer the code from the message. Fires done.', { length: [3, 10, 1], value: '', disabled: true }, 'width:min(100%,324px);height:64px'],
-    [4, '<dither-copy text="npm i github:aliarain/ditherlab">Copy install command</dither-copy>', 'Copies its text and says so.', { text: '', disabled: true }, AS],
+    [4, '<dither-copy text="npm install dheet">Copy install command</dither-copy>', 'Copies its text and says so.', { text: '', disabled: true }, AS],
     [4, '<dither-calendar></dither-calendar>', 'A month on the page. The ink slides to the day you pick.', { value: '', min: '', max: '' }, 'width:min(100%,364px)'],
     [4, '<dither-qr text="https://github.com/aliarain/ditherlab"></dither-qr>', 'A QR code that scans. It settles out of noise.', { text: '' }, 'width:min(100%,340px)'],
     [4, '<dither-menu label="Actions" items="Rename,Duplicate,Move,Delete"></dither-menu>', 'A list of actions. Arrow keys and typing a letter both work. Fires pick.', { label: '', items: '' }, AS],

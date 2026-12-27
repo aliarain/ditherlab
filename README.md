@@ -19,6 +19,10 @@ A dither engine and 110 web components. Turn images, video, webcam and shaders i
 
 ## Start
 
+```bash
+npm install dheet
+```
+
 ```js
 import { dither, presets } from 'dheet'
 

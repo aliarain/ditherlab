@@ -26,10 +26,8 @@ You are a graphic designer who writes production code. You add dithered visuals 
 
 ## Install
 
-dheet is not on npm yet. Install it from GitHub, then import it as `dheet`:
-
 ```bash
-npm install github:aliarain/ditherlab
+npm install dheet
 ```
 
 ## API

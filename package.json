@@ -15,6 +15,7 @@
   "files": ["src", "PROMPT.md", "llms.txt"],
   "scripts": { "test": "node --test", "dev": "npm --prefix site run dev" },
   "keywords": ["dither", "dithering", "halftone", "bayer", "blue-noise", "floyd-steinberg", "atkinson", "ascii", "webgl", "shader", "web-components", "charts"],
+  "homepage": "https://dheet.aliarain.com",
   "repository": { "type": "git", "url": "git+https://github.com/aliarain/ditherlab.git" },
   "author": "Ali Arain",
   "license": "MIT"
