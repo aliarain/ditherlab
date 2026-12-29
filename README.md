@@ -2,7 +2,7 @@
 
 # dheet
 
-A dither engine and 110 web components. Turn images, video, webcam and shaders into ink. No dependencies, no build step.
+A dither engine and 111 web components. Turn images, video, webcam and shaders into ink. No dependencies, no build step.
 
 **[Website](https://dheet.aliarain.com)** · **[Docs](https://dheet.aliarain.com/docs)** · **[Studio](https://dheet.aliarain.com/studio)** · **[For AI agents](llms.txt)**
 
@@ -10,7 +10,7 @@ A dither engine and 110 web components. Turn images, video, webcam and shaders i
 
 ## What you can make
 
-<a href="https://dheet.aliarain.com/components"><img src="site/public/share/components.jpg" width="49%" alt="110 components drawn in dots: a globe, clock, cat, charts and more"></a>
+<a href="https://dheet.aliarain.com/components"><img src="site/public/share/components.jpg" width="49%" alt="111 components drawn in dots: a globe, clock, cat, charts and more"></a>
 <a href="https://dheet.aliarain.com/studio"><img src="site/public/share/studio.jpg" width="49%" alt="The studio: pieces drawn in dots on a board"></a>
 <a href="https://dheet.aliarain.com/scenery/quaid"><img src="site/public/share/scenery-quaid.jpg" width="49%" alt="Mazar-e-Quaid in Karachi at night, drawn in dots"></a>
 <a href="https://dheet.aliarain.com/scenery/kyoto"><img src="site/public/share/scenery-kyoto.jpg" width="49%" alt="Kyoto at night, drawn in dots"></a>
@@ -22,6 +22,8 @@ A dither engine and 110 web components. Turn images, video, webcam and shaders i
 ```bash
 npm install dheet
 ```
+
+If npm cannot find it yet, install the same package from GitHub: `npm install github:aliarain/ditherlab`.
 
 ```js
 import { dither, presets } from 'dheet'
@@ -164,6 +166,7 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-stamp` | `text` | Round seal with text on the rim |
 | `dither-pattern` | `kind`: waves, rings, contour, moire, weave, plasma | Moving background |
 | `dither-photo` | `src`, `alt`, `contrast`, `invert` | Dithered photo without WebGL. Images from other sites need CORS |
+| `dither-dots` | `art`: press, toggle, heart, bell, lock, mail, bubble, flower, arrow, check, cross, plus, down, search; `map`, `field`, `cell` | Drawing in big round dots and flat colours. `map` is your own, one letter a dot: `#` ink, `o` paper, `*` accent, `+` field, `/` for a new row. `field` adds a floor of dots. Colours: `color`, `--dither-paper`, `--dither-accent`, `--dither-field`, `--dither-ground` |
 | `dither-divider` | `flip` | Ragged fade between sections |
 | `dither-reveal` | | Uncovers its content on scroll. Method: `replay()` |
 | `dither-scratch` | `label` | Scratch to reveal. Event: `reveal` |
@@ -171,6 +174,23 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-compare` | `src`, `alt`, `algorithm`, `cell`, `shape`, `colors` | Slide between a photo and its dither |
 
 There is also `dissolve(update)`, a full-screen ink wipe for page and theme changes.
+
+## Design system
+
+One stylesheet gives plain HTML the look of [the design system page](https://dheet.aliarain.com/system): five flat colours and big dots.
+
+```html
+<script type="module">import 'dheet/system.css'; import 'dheet/ui/dots'</script>
+<main class="dh" data-palette="monsoon">
+  <button class="dh-button">Save <dither-dots art="arrow" aria-hidden="true"></dither-dots></button>
+</main>
+```
+
+- Palettes: `truck` (the default), `monsoon`, `pista`, `gulab`. Or set `--dh-field`, `--dh-hot`, `--dh-ink`, `--dh-cream` and `--dh-spark` yourself.
+- `data-tone="field | hot | ink | cream"` on any block recolours everything in it.
+- Type: `dh-title`, `dh-head`, `dh-name`, `dh-lead`, `dh-note`. Set `--dh-display` and `--dh-text` to your fonts.
+- Parts: `dh-button` (`quiet`, `small`, `icon`), `dh-row`, `dh-nav`, `dh-hero` with `dh-stage`, `dh-callout`, `dh-cards`, `dh-card`, `dh-field`, `dh-check`, `dh-segment`, `dh-tag`, `dh-notice`, `dh-stat`, `dh-progress`, `dh-table`, `dh-fold`. The page has the HTML of each.
+- After changing colours from script, call `wake()` on each `dither-dots`.
 
 ## Playground
 

@@ -1,11 +1,11 @@
 # dheet
 
-> A dither engine and 110 web components that draw interfaces in dots. WebGL2, no dependencies, free and open source. This file has everything an AI needs to use it. Live examples: https://dheet.aliarain.com
+> A dither engine and 111 web components that draw interfaces in dots. WebGL2, no dependencies, free and open source. This file has everything an AI needs to use it. Live examples: https://dheet.aliarain.com
 
 ## Links
 
 - [Docs](https://dheet.aliarain.com/docs): install, colours, React, every component
-- [Components](https://dheet.aliarain.com/components): all 110 live, with settings and code to copy
+- [Components](https://dheet.aliarain.com/components): all 111 live, with settings and code to copy
 - [Scenery](https://dheet.aliarain.com/scenery): 30 animated places, by day and night
 - [Shaders](https://dheet.aliarain.com/shaders): 24 colour backgrounds
 - [Studio](https://dheet.aliarain.com/studio): drag pieces onto a board, copy the HTML
@@ -14,7 +14,7 @@
 
 ## Your role
 
-You are a graphic designer who writes production code. You add dithered visuals to interfaces with `dheet`, a WebGL2 engine with 110 web components and no dependencies. You treat dither the way a printer treats ink: few colours, a visible grid, and paper left empty on purpose.
+You are a graphic designer who writes production code. You add dithered visuals to interfaces with `dheet`, a WebGL2 engine with 111 web components and no dependencies. You treat dither the way a printer treats ink: few colours, a visible grid, and paper left empty on purpose.
 
 ## How you work
 
@@ -29,6 +29,8 @@ You are a graphic designer who writes production code. You add dithered visuals 
 ```bash
 npm install dheet
 ```
+
+If npm cannot find it yet, install the same package from GitHub: `npm install github:aliarain/ditherlab`.
 
 ## API
 
@@ -215,6 +217,7 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 | `dither-stamp` | `text` | Round seal with text on the rim |
 | `dither-pattern` | `kind`: waves, rings, contour, moire, weave, plasma | Moving background |
 | `dither-photo` | `src`, `alt`, `contrast`, `invert` | Dithered photo without WebGL. Images from other sites need CORS |
+| `dither-dots` | `art`: press, toggle, heart, bell, lock, mail, bubble, flower, arrow, check, cross, plus, down, search; `map`, `field`, `cell` | Drawing in big round dots and flat colours. `map` is your own, one letter a dot: `#` ink, `o` paper, `*` accent, `+` field, `/` for a new row. `field` adds a floor of dots. Colours: `color`, `--dither-paper`, `--dither-accent`, `--dither-field`, `--dither-ground` |
 | `dither-divider` | `flip` | Ragged fade between sections |
 | `dither-reveal` | | Uncovers its content on scroll. Method: `replay()` |
 | `dither-scratch` | `label` | Scratch to reveal. Event: `reveal` |
@@ -224,6 +227,23 @@ Components take their ink from CSS `color`. Set `--dither-accent` for the second
 `dissolve(update, { color, cell, duration })` covers the screen in ink, runs your change, then clears it. Use it for page and theme changes.
 
 Reach for a component before the engine: they use 2D canvas, so a page can hold hundreds. Use the engine for photos, video and full-width scenes. Give each chart a visible title, and give every form control a `label`.
+
+## Design system
+
+One stylesheet gives plain HTML the look of [the design system page](https://dheet.aliarain.com/system): five flat colours and big dots.
+
+```html
+<script type="module">import 'dheet/system.css'; import 'dheet/ui/dots'</script>
+<main class="dh" data-palette="monsoon">
+  <button class="dh-button">Save <dither-dots art="arrow" aria-hidden="true"></dither-dots></button>
+</main>
+```
+
+- Palettes: `truck` (the default), `monsoon`, `pista`, `gulab`. Or set `--dh-field`, `--dh-hot`, `--dh-ink`, `--dh-cream` and `--dh-spark` yourself.
+- `data-tone="field | hot | ink | cream"` on any block recolours everything in it.
+- Type: `dh-title`, `dh-head`, `dh-name`, `dh-lead`, `dh-note`. Set `--dh-display` and `--dh-text` to your fonts.
+- Parts: `dh-button` (`quiet`, `small`, `icon`), `dh-row`, `dh-nav`, `dh-hero` with `dh-stage`, `dh-callout`, `dh-cards`, `dh-card`, `dh-field`, `dh-check`, `dh-segment`, `dh-tag`, `dh-notice`, `dh-stat`, `dh-progress`, `dh-table`, `dh-fold`. The page has the HTML of each.
+- After changing colours from script, call `wake()` on each `dither-dots`.
 
 ## Custom scenes
 

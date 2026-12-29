@@ -110,6 +110,7 @@ export class DitherJelly extends DitherElement {}
 export class DitherBlocks extends DitherElement {}
 export class DitherWheel extends DitherElement { /** Leave the position out for a random one. */ spin(position?: number): void }
 export class DitherBeat extends DitherElement { /** Four rows of x and dot, with | between them. */ pattern: string; play(): void; stop(): void }
+export class DitherDots extends DitherElement { /** The names `art` takes. */ static readonly names: string[] }
 export class DitherMirror extends DitherElement { /** Asks for the camera. */ start(): Promise<void>; stop(): void; /** The picture right now, as a PNG. */ snapshot(): Promise<Blob | null> }
 export class DitherPiano extends DitherElement { /** 0 is the lowest C. */ play(note: number): void }
 export class DitherDragon extends DitherElement {}
@@ -223,6 +224,7 @@ declare global {
     'dither-like': DitherLike
     'dither-flap': DitherFlap
     'dither-mirror': DitherMirror
+    'dither-dots': DitherDots
     'dither-code': DitherCode
     'dither-range': DitherRange
     'dither-copy': DitherCopy

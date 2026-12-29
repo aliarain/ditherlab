@@ -145,6 +145,7 @@ export const sections = [
     [6, '<dither-scratch label="Reveal the code"><p style="padding:48px 28px;font-size:20px">Your code is INK-2026</p></dither-scratch>', 'Scratch it off. Fires reveal.', {}, 'width:100%'],
     [6, '<dither-reveal><p class="panel">This panel appears out of paper as you scroll to it.</p></dither-reveal>', 'Covers its content, then breaks up on scroll.', {}, 'width:100%'],
     [6, '<dither-button class="wipe">Dissolve the page</dither-button>', 'dissolve() covers the screen in ink, runs your change, then clears.', {}, AS, null, 'dissolve()', "import { dissolve } from 'dheet/ui'\n\nawait dissolve(() => {\n  // change the page here\n})"],
+    [12, '<dither-dots art="press" field></dither-dots>', 'Drawings in big round dots, up to five colours. Add field for a floor of dots, or type your own with map.', { art: ['press', 'toggle', 'heart', 'bell', 'lock', 'mail', 'bubble', 'flower', 'arrow', 'check', 'cross', 'plus', 'down', 'search'], field: true, cell: [5, 20, 1], map: '' }, 'width:100%;height:min(70vh,560px)'],
     [12, '<dither-divider></dither-divider>', 'A ragged fade between two sections.', { flip: true }, 'width:100%;height:160px'],
   ] },
 ]

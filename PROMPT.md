@@ -11,7 +11,7 @@ Plain HTML:
 <dither-scene kind="kyoto" style="height: 480px"></dither-scene>
 ```
 
-With a bundler: `npm install dheet`, then `import 'dheet/ui/scene'`.
+With a bundler: `npm install dheet` (or `npm install github:aliarain/ditherlab`), then `import 'dheet/ui/scene'`.
 
 Keep to one large dithered visual per screen and two colours. Put no body text on the dots. Give every control a `label`.
 

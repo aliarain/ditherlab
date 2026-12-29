@@ -1,0 +1,19 @@
+.dh { --dh-display: var(--font-hedvig), Georgia, serif; --dh-text: var(--text); }
+.dh section { padding: clamp(72px, 9vw, 136px) var(--side); } .dh section > .dh-lead { margin-top: 18px; color: var(--dh-soft); }
+.dh .dh-head { max-width: 16ch; } .dh ul { list-style: none; padding: 0; } .dh code { font-size: 15px; } .dh .middle { justify-content: center; }
+.dh h3 { font-weight: 400; } .dh .dh-stage > .dh-callout { position: absolute; left: 73%; top: 20%; }
+.palettes { position: absolute; left: var(--side); bottom: 34px; margin: 0; padding: 10px 16px !important; border-radius: 10px; background: var(--dh-ink); color: var(--dh-cream); display: flex; align-items: center; gap: 10px; border: 0; padding: 0; } .palettes legend { float: left; margin-right: 4px; } .palettes output { min-width: 5em; text-align: left; font-weight: 550; }
+.palettes label { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--dh-cream); cursor: pointer; } .palettes label:has(:checked) { outline: 3px solid var(--dh-cream); outline-offset: 2px; } .palettes label:has(:focus-visible) { outline: 3px dashed var(--dh-spark); outline-offset: 4px; } .palettes input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.roles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--dh-gap); margin: 56px 0 64px; } .roles li { display: grid; gap: 4px; align-content: start; } .roles i { height: clamp(90px, 11vw, 170px); border-radius: 10px; margin-bottom: 12px; box-shadow: inset 0 0 0 2px var(--dh-line); } .roles p, .roles code { color: var(--dh-soft); font-size: 16px; }
+.parts { margin-top: 64px; border-top: 2px solid; } .parts article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 48px; padding: 40px 0; border-bottom: 1px solid var(--dh-line); } .parts article:last-child { border: 0; padding-bottom: 0; }
+.about { display: grid; gap: 10px; align-content: start; justify-items: start; } .about p { color: var(--dh-soft); max-width: 34ch; margin-bottom: 6px; } .show { align-self: center; max-width: 660px; }
+.drawings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 40px; margin-top: 64px; } .drawings li { display: grid; gap: 2px; } .drawings dither-dots { height: clamp(130px, 15vw, 220px); margin-bottom: 16px; } .drawings b { font-weight: 600; }
+.icons { display: flex; flex-wrap: wrap; gap: 24px 44px; margin-top: 64px; } .icons li { display: flex; align-items: center; gap: 12px; } .icons dither-dots { width: 28px; height: 28px; }
+.sketch { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(32px, 6vw, 96px); align-items: center; } .sketch > div { display: grid; gap: 20px; } .dh .sketch textarea { font: 16px/1.25 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .12em; resize: vertical; } .sketch > dither-dots { height: min(64vh, 620px); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 20px; } .keys code { font-weight: 700; }
+main.dh + footer.site { margin-top: 0; }
+@media (max-width: 860px) {
+  .roles { grid-template-columns: 1fr 1fr; } .roles li:first-child { grid-column: 1 / -1; } .parts article, .sketch { grid-template-columns: minmax(0, 1fr); } .drawings { grid-template-columns: 1fr 1fr; gap: 40px 24px; } .sketch > dither-dots { height: 90vw; }
+  .dh .dh-stage > .dh-callout { display: none; }
+  .dh .dh-stage { height: 480px; } .dh .dh-stage > dither-dots { height: 380px; } .palettes { left: 50%; translate: -50%; bottom: 14px; gap: 10px; } .palettes legend { display: none; }
+}

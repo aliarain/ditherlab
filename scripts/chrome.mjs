@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process'
 import { extname, join, normalize } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
-const kinds = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' }
+const kinds = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript' }
 
 /** Gives back `go(path)`, `run(code)`, `send(command)` and `close()`. Its files live in `tmp`, which close() removes. */
 export async function open(tmp, width, height) {

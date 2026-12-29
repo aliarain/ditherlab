@@ -62,7 +62,7 @@ test('llms.txt and index.d.ts name every option, algorithm, shape, scene and pre
 test('every component is documented, typed and shown in the gallery', () => {
   const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
   const tags = new Set(components.flatMap(f => read(`src/ui/${f}`).match(/(?<=(register|define)\(')dither-[a-z]+(?=')/g) ?? []))
-  assert.equal(tags.size, 110)
+  assert.equal(tags.size, 111)
   const index = read('src/ui/index.js')
   for (const tag of tags) assert.match(index, new RegExp(`/${tag.slice(7)}\\.js`), `index.js is missing ${tag}`)
   for (const file of ['README.md', 'llms.txt', 'site/lib/catalog.js', 'src/ui/index.d.ts']) {
@@ -151,6 +151,15 @@ test('every shader has a file, four colours and a scene, and is listed in the do
   await assert.rejects(DitherShader.load('constructor'), /no shader/)
 })
 
+test('the design system page shows the real colours, classes and drawings', async () => {
+  const css = readFileSync(new URL('../src/system.css', import.meta.url), 'utf8'), { PALETTES, PARTS, DRAWINGS, ICONS } = await import('../site/lib/system.js'), { ART, picture } = await import('../src/ui/art.js')
+  for (const colors of Object.values(PALETTES)) assert.ok(css.includes(['field', 'hot', 'ink', 'cream', 'spark'].map((n, i) => `--dh-${n}: ${colors[i + 1]};`).join(' ')), colors[0])
+  for (const [, , html] of PARTS) for (const name of html.match(/dh-[a-z]+/g) ?? []) assert.ok(css.includes('.' + name), name)
+  assert.deepEqual([...Object.keys(DRAWINGS), ...ICONS].sort(), Object.keys(ART).sort())
+  const p = picture('#o/.*+')
+  assert.deepEqual([p.w, p.h, p.at(0, 0), p.at(1, 0), p.at(0, 1), p.at(1, 1), p.at(2, 1), p.at(9, 9)], [3, 2, 1, 2, 0, 3, 4, 0])
+})
+
 test('the prompt people copy stays short and points to the full reference', () => {
   const prompt = readFileSync(new URL('../PROMPT.md', import.meta.url), 'utf8')
   assert.ok(prompt.split(/\s+/).length < 150)
@@ -159,5 +168,5 @@ test('the prompt people copy stays short and points to the full reference', () =
 
 test('every page has a picture to share', async () => {
   const { PLACES } = await import('../site/lib/places.js'), { SHADERS } = await import('../site/lib/shaders.js')
-  for (const name of ['home', 'docs', 'components', 'studio', 'photos', 'scenery', 'shaders', ...Object.keys(PLACES).map(k => 'scenery-' + k), ...Object.keys(SHADERS).map(k => 'shaders-' + k)]) assert.ok(existsSync(new URL(`../site/public/share/${name}.jpg`, import.meta.url)), `run: node scripts/share.mjs ${name}`)
+  for (const name of ['home', 'docs', 'components', 'system', 'studio', 'photos', 'scenery', 'shaders', ...Object.keys(PLACES).map(k => 'scenery-' + k), ...Object.keys(SHADERS).map(k => 'shaders-' + k)]) assert.ok(existsSync(new URL(`../site/public/share/${name}.jpg`, import.meta.url)), `run: node scripts/share.mjs ${name}`)
 })

@@ -28,10 +28,11 @@ export default async function Page() {
         <h2 id="start">Start</h2>
         <p>Install it from npm:</p>
         <pre>npm install dheet</pre>
+        <p>If npm cannot find it yet, install the same package from GitHub: <code>npm install github:aliarain/ditherlab</code></p>
         <p>Load only the parts you use. A button is about 3 KB, minified and gzipped.</p>
         <pre>{`import 'dheet/ui/button'\nimport { toast } from 'dheet/ui/toast'`}</pre>
         <pre>{`<dither-button type="submit">Save changes</dither-button>`}</pre>
-        <p><code>{`import 'dheet/ui'`}</code> loads all 110.</p>
+        <p><code>{`import 'dheet/ui'`}</code> loads all 111.</p>
 
         <h2 id="plain">Without a build step</h2>
         <p>Add one script. It looks at the page and loads only the tags it finds.</p>

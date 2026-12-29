@@ -4,7 +4,7 @@ import { ALI, REPO } from '../lib/places.js'
 import Agent from './agent.jsx'
 import Theme from './theme.jsx'
 
-const PAGES = { '/docs': 'Docs', '/scenery': 'Scenery', '/shaders': 'Shaders', '/components': 'Components', '/studio': 'Studio', '/photos': 'Photos and video' }
+const PAGES = { '/docs': 'Docs', '/scenery': 'Scenery', '/shaders': 'Shaders', '/components': 'Components', '/system': 'Design system', '/studio': 'Studio', '/photos': 'Photos and video' }
 
 // Not <header> and <nav>: the tool pages style and look up those tags for their own use.
 export default function Topbar() {
